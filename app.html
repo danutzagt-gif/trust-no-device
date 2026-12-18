@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRUST NO DEVICE – aplicația</title>
+<meta name="claude:search" content="Aplicația demonstrativă TRUST NO DEVICE: motorul MARTORUL compară ce raportează un dispozitiv conectat (vitrină frigorifică, camion frigorific, frigider de vaccinuri, incubator) cu senzori independenți. Include geamăn digital, incidente, protecție automată selectivă, aprobare umană, impact economic, rapoarte și scenarii de atac redate local cu date demonstrative.">
+<meta name="theme-color" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TRUST NO DEVICE">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22TRUST%20NO%20DEVICE%22%2C%22short_name%22%3A%22TND%22%2C%22start_url%22%3A%22app.html%23dashboard%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070b14%22%2C%22theme_color%22%3A%22%23070b14%22%2C%22lang%22%3A%22ro%22%7D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14; --bg2:#0b1220; --sf:#111a2e; --sf2:#16213a; --line:#22304d;
+  --tx:#e6edf7; --mut:#94a3b8; --cy:#22d3ee; --bl:#3b82f6;
+  --ok:#22c55e; --warn:#f59e0b; --crit:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;margin:0 0 .5rem;line-height:1.2}
+h1{font-size:1.45rem} h2{font-size:1.15rem} h3{font-size:1rem}
+a{color:var(--cy)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.btn{min-height:44px;padding:.55rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.btn:hover{border-color:var(--bl)}
+.btn.pri{background:var(--bl);border-color:var(--bl);color:#fff;font-weight:600}
+.btn.dan{background:#3a1218;border-color:var(--crit)}
+.btn.ok{background:#0f2e1c;border-color:var(--ok)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:44px;padding:.35rem .6rem;font-size:.85rem}
+.btn.on{border-color:var(--cy);color:var(--cy)}
+input,select{min-height:44px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem;width:100%}
+label{display:block;font-size:.85rem;color:var(--mut);margin:.4rem 0 .2rem}
+.app{display:flex;min-height:100vh}
+.side{display:none}
+main{flex:1;min-width:0;padding-bottom:84px}
+.top{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.96);border-bottom:1px solid var(--line);padding:.5rem .75rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.top .clock{font-family:"Space Grotesk",monospace;font-size:1.05rem;color:var(--cy);min-width:5.5rem}
+.top .scn{font-size:.85rem;color:var(--mut);flex:1 1 140px}
+.view{padding:.9rem;max-width:1200px;margin:0 auto}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--bg2);border-top:1px solid var(--line);display:flex;overflow-x:auto}
+.bottom a,.side a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:68px;min-height:56px;padding:.3rem;color:var(--mut);text-decoration:none;font-size:.7rem}
+.bottom a.act,.side a.act{color:var(--cy)}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.grid{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.grid2{display:grid;gap:.75rem;grid-template-columns:1fr}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:.9rem}
+.kpi .v{font-family:"Space Grotesk",sans-serif;font-size:1.6rem;font-weight:600}
+.kpi .l{font-size:.8rem;color:var(--mut)}
+.pill{display:inline-block;padding:.12rem .5rem;border-radius:99px;font-size:.75rem;font-weight:600;border:1px solid currentColor}
+.c-ok{color:var(--ok)} .c-warn{color:var(--warn)} .c-crit{color:var(--crit)} .c-mut{color:var(--mut)} .c-cy{color:var(--cy)}
+.banner{border-radius:14px;padding:1rem;margin-bottom:.8rem;font-family:"Space Grotesk",sans-serif}
+.banner.crit{background:#3a1218;border:2px solid var(--crit)}
+.banner.ok{background:#0f2e1c;border:1px solid var(--ok)}
+.banner.warn{background:#3a2a0c;border:1px solid var(--warn)}
+.banner .big{font-size:1.25rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:.45rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.mut{color:var(--mut)} .small{font-size:.8rem}
+.list{margin:.3rem 0;padding-left:1.1rem}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;margin-bottom:.7rem}
+.chart{width:100%;height:auto;background:var(--bg2);border-radius:10px}
+.toast{position:fixed;top:.6rem;left:50%;transform:translateX(-50%);z-index:60;width:min(94vw,460px);background:#1b0f14;border:2px solid var(--crit);border-radius:14px;padding:.8rem;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.guide{position:fixed;left:.5rem;right:.5rem;bottom:64px;z-index:50;background:#0d1a33;border:1px solid var(--cy);border-radius:14px;padding:.7rem;max-width:620px;margin:0 auto}
+.chip{min-height:44px;border-radius:99px;padding:.4rem .8rem;border:1px solid var(--line);background:var(--sf2);cursor:pointer}
+.chip.on{border-color:var(--cy);color:var(--cy)}
+.ans{background:var(--bg2);border-left:3px solid var(--cy);padding:.7rem;border-radius:8px;margin-top:.6rem}
+.tag{font-size:.7rem;padding:.1rem .4rem;border-radius:6px;background:var(--sf2);border:1px solid var(--line);color:var(--mut)}
+.tag.val{color:var(--ok);border-color:var(--ok)} .tag.ip{color:var(--warn);border-color:var(--warn)} .tag.dem{color:var(--cy);border-color:var(--cy)}
+.chk{display:flex;gap:.5rem;align-items:center;padding:.3rem 0}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+pre{white-space:pre-wrap;background:var(--bg2);padding:.7rem;border-radius:8px;font-size:.8rem;max-height:420px;overflow:auto}
+.demo{font-size:.72rem;color:var(--mut)}
+@media (min-width:900px){
+  .side{display:flex;flex-direction:column;width:210px;background:var(--bg2);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;padding:.8rem .5rem;gap:2px;overflow:auto}
+  .side a{flex-direction:row;justify-content:flex-start;gap:.6rem;font-size:.9rem;padding:.5rem .7rem;border-radius:8px;min-height:44px}
+  .side a.act{background:var(--sf)}
+  .bottom{display:none} main{padding-bottom:20px}
+  .guide{bottom:1rem}
+  .grid2{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- Avatarul „Martorul” ---------- */
+#avatar{position:fixed;right:1rem;bottom:5.2rem;z-index:55;display:flex;align-items:flex-end;gap:.5rem;pointer-events:none}
+@media(min-width:900px){#avatar{bottom:1.2rem}}
+#avatar .bula{pointer-events:auto;max-width:min(70vw,320px);background:#0f1b2e;border:2px solid var(--cy);border-radius:14px 14px 4px 14px;padding:.6rem .75rem;font-size:.9rem;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#avatar .bula b{display:block;font-family:Space Grotesk,sans-serif;margin-bottom:.15rem}
+#avatar .bula .row{margin-top:.35rem;gap:.3rem;flex-wrap:wrap}
+#avatar .bula .btn.sm{padding:.25rem .5rem;font-size:.78rem}
+@media(max-width:600px){#avatar .bula{font-size:.82rem;max-width:62vw}#avatar .fata{width:72px;height:72px}#avatar .fata svg{width:60px;height:60px}}
+#avatar .fata{pointer-events:auto;width:96px;height:96px;border-radius:50%;background:#0f1b2e;border:3px solid var(--cy);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 0 rgba(34,211,238,.5);transition:border-color .3s}
+#avatar.alerta .fata{border-color:var(--crit);animation:puls 1s infinite}
+#avatar.alerta .bula{border-color:var(--crit)}
+#avatar.grija .fata,#avatar.grija .bula{border-color:var(--warn)}
+#avatar.ok .fata,#avatar.ok .bula{border-color:var(--ok)}
+#avatar.mic .bula{display:none}
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}100%{box-shadow:0 0 0 18px rgba(239,68,68,0)}}
+#avatar .ochi{animation:clipeste 4s infinite;transform-origin:center 42px}
+@keyframes clipeste{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#avatar.vorbeste .gura{animation:vorbire .25s infinite alternate;transform-origin:center 66px}
+@keyframes vorbire{from{transform:scaleY(.4)}to{transform:scaleY(1.4)}}
+@media(prefers-reduced-motion:reduce){#avatar .ochi,#avatar.vorbeste .gura,#avatar.alerta .fata{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Navigare principală"></nav>
+  <main>
+    <header class="top" id="top"></header>
+    <div class="view" id="view" tabindex="-1"></div>
+  </main>
+</div>
+<nav class="bottom" id="bottom" aria-label="Navigare mobil"></nav>
+<div id="toast"></div>
+<div id="guide"></div>
+<div id="avatar" aria-live="polite"></div>
+
+<script>
+"use strict";
+// =====================================================================
+// ==== CORE (fără DOM): motorul MARTORUL portat din comun.py + generatorul local
+// =====================================================================
+
+// ---------- 1. Funcții mici de ajutor (ca în comun.py) ----------
+function minuteDinZi(ora) { // "HH:MM" sau "HH:MM:SS" -> minute de la miezul nopții
+  const b = String(ora).split(":");
+  return parseInt(b[0], 10) * 60 + parseInt(b[1], 10);
+}
+function mod(a, n) { return ((a % n) + n) % n; } // modulo ca în Python (mereu pozitiv)
+function acumInFereastra(acum, inceput, durata) { return mod(acum - inceput, 1440) <= durata; }
+function eMentenanta(kit) {
+  const acum = minuteDinZi(kit.ora);
+  for (const f of kit.citeste("calendar/mentenanta") || []) {
+    const i = minuteDinZi(f.de_la), s = minuteDinZi(f.pana_la);
+    if (acumInFereastra(acum, i, mod(s - i, 1440))) return true;
+  }
+  return false;
+}
+function eInProgram(kit, caleCalendar, tipuri, minuteExtra) {
+  const acum = minuteDinZi(kit.ora);
+  for (const a of kit.citeste(caleCalendar) || []) {
+    if (tipuri === null || tipuri === undefined || tipuri.includes(a.tip)) {
+      if (a.ora === undefined) continue; // intrări fără oră (ex. fișa lotului)
+      if (acumInFereastra(acum, minuteDinZi(a.ora), (a.durata_min || 0) + minuteExtra)) return true;
+    }
+  }
+  return false;
+}
+function valoareDinProgram(kit, tip, camp) {
+  for (const a of kit.citeste("calendar/program") || []) if (a.tip === tip) return a[camp];
+  return null;
+}
+function eActiv(valoare, regula) { // traduce o valoare în DA/NU după o regulă simplă
+  if (valoare === null || valoare === undefined) return null;
+  if (Array.isArray(regula)) return regula.includes(valoare);
+  if (typeof regula === "boolean" || typeof regula === "string") return valoare === regula;
+  return valoare > regula; // regula e număr -> activ dacă e peste prag
+}
+function fmt(v, z) { // număr în format românesc (virgulă)
+  if (v === null || v === undefined) return "–";
+  if (typeof v === "boolean") return v ? "da" : "nu";
+  if (typeof v !== "number") return String(v);
+  var t = v.toFixed(z === undefined ? 1 : z);  // text cu zecimale
+  if (/^-0(\.0+)?$/.test(t)) t = t.slice(1);  // fără „-0,0”
+  return t.replace(".", ",");
+}
+
+// ---------- 2. Memoria Martorului ----------
+function memorie(kit) {
+  if (!kit.memorie.martor) {
+    kit.memorie.martor = { contor: {}, alarme: {}, actiuni: [], blocate: [], firmware: null, istoric: {}, incredere: null };
+  }
+  return kit.memorie.martor;
+}
+function tineDe(m, cheie, conditie, pasi) { // adevărat doar dacă problema ține "pasi" pași la rând
+  m.contor[cheie] = conditie ? (m.contor[cheie] || 0) + 1 : 0;
+  return m.contor[cheie] >= pasi;
+}
+function trimiteAlarma(kit, m, cheie, tip, mesaj) {
+  if (cheie in m.alarme) return;
+  m.alarme[cheie] = tip;
+  kit.alarma(tip, mesaj);
+  kit.raporteaza(mesaj);
+}
+function protejeaza(kit, m, actiuni) {
+  const disp = kit.actiuni_disponibile() || {};
+  for (const a of actiuni) {
+    if (a in disp && !m.actiuni.includes(a)) {
+      kit.actioneaza(a);
+      m.actiuni.push(a);
+      kit.raporteaza("Protecție: " + a + " (" + disp[a] + ").");
+    }
+  }
+}
+
+// ---------- 3. Verificările A–J ----------
+function verificaValori(kit, cfg, m, pasi, minciuni) { // A
+  for (const v of cfg.martori_valori || []) {
+    const spune = kit.citeste(v.raportat), masoara = kit.citeste(v.masurat);
+    const diferit = spune != null && masoara != null && Math.abs(spune - masoara) > v.toleranta;
+    if (tineDe(m, "valoare " + v.nume, diferit, pasi))
+      minciuni.push(v.nume + ": dispozitivul spune " + fmt(spune) + ", noi măsurăm " + fmt(masoara));
+  }
+}
+function verificaStari(kit, cfg, m, minciuni) { // B
+  for (const s of cfg.martori_stari || []) {
+    const spune = eActiv(kit.citeste(s.raportat), s.raportat_activ);
+    const vede = eActiv(kit.citeste(s.masurat), s.masurat_activ);
+    const diferit = spune !== null && vede !== null && spune !== vede;
+    if (tineDe(m, "stare " + s.nume, diferit, s.pasi))
+      minciuni.push(s.nume + ": dispozitivul spune „" + fmt(kit.citeste(s.raportat)) + "”, martorul nostru măsoară " + fmt(kit.citeste(s.masurat)));
+  }
+}
+function verificaCalendar(kit, cfg, m, pasi, minciuni) { // C
+  for (const c of cfg.martori_calendar || []) {
+    const spune = kit.citeste(c.raportat), scrie = valoareDinProgram(kit, c.tip, c.camp);
+    const diferit = spune != null && scrie != null && Math.abs(spune - scrie) > c.toleranta;
+    if (tineDe(m, "calendar " + c.nume, diferit, pasi))
+      minciuni.push(c.nume + ": dispozitivul spune " + spune + ", calendarul spune " + scrie);
+  }
+}
+function verificaSetpoint(kit, cfg, m, pasi, probleme) { // D
+  const sp = cfg.setpoint; if (!sp) return;
+  const val = kit.citeste(sp.cale);
+  const afara = val != null && (val < sp.minim || val > sp.maxim);
+  if (tineDe(m, "setpoint", afara, pasi))
+    probleme.push("setpoint-ul a devenit " + fmt(val) + " (permis " + fmt(sp.minim) + "…" + fmt(sp.maxim) + ")");
+}
+function verificaMarfa(kit, cfg, m, riscuri) { // E: fizica mărfii + tendință 10 min + predicție
+  for (const f of cfg.marfa || []) {
+    const val = kit.citeste(f.senzor);
+    if (val == null) continue;
+    const ist = m.istoric[f.nume] || (m.istoric[f.nume] = []);
+    ist.push(val);
+    if (ist.length > 61) ist.splice(0, ist.length - 61); // ultimele 61 de valori (10 minute)
+    let panta = 0;
+    if (ist.length > 30) panta = (ist[ist.length - 1] - ist[0]) / (ist.length - 1) * 6; // grade pe minut
+    const prezis = val + panta * f.minute_inainte;
+    const preaCald = val > f.maxim - f.marja && prezis > f.maxim;
+    const preaRece = val < f.minim + f.marja && prezis < f.minim;
+    if (tineDe(m, "marfa " + f.nume, preaCald || preaRece, 2))
+      riscuri.push(f.nume + " = " + fmt(val) + " și se apropie de limită");
+  }
+}
+const PAUZE = { // funcții de "pauză legală" pentru verificarea F (config-ul le numește prin cheie)
+  eclozare: function (kit) {
+    for (const a of kit.citeste("calendar/program") || []) {
+      if (a.tip === "lot" && (a.ziua || 0) >= 18) return true;
+      if (a.tip === "faza_eclozare") return true;
+    }
+    return false;
+  }
+};
+function verificaMiscare(kit, cfg, m, probleme) { // F
+  for (const mi of cfg.miscare || []) {
+    const pauza = typeof mi.pauza === "function" ? mi.pauza : PAUZE[mi.pauza];
+    if (pauza && pauza(kit)) { m.contor["miscare " + mi.nume] = 0; continue; }
+    const val = kit.citeste(mi.senzor);
+    if (val == null) continue;
+    if (!(("ref " + mi.nume) in m)) m["ref " + mi.nume] = val;
+    if (Math.abs(val - m["ref " + mi.nume]) >= mi.delta) {
+      m["ref " + mi.nume] = val; m.contor["miscare " + mi.nume] = 0;
+    } else if (tineDe(m, "miscare " + mi.nume, true, mi.minute_max * 6)) {
+      probleme.push(mi.nume + ": nu vedem nicio mișcare de " + mi.minute_max + " minute");
+    }
+  }
+}
+function verificaNeprogramat(kit, cfg, m, probleme) { // G
+  for (const n of cfg.neprogramat || []) {
+    const activ = eActiv(kit.citeste(n.senzor), n.activ);
+    const programat = eInProgram(kit, n.calendar, n.tipuri, n.minute_extra);
+    if (tineDe(m, "neprogramat " + n.nume, !!activ && !programat, n.pasi)) {
+      probleme.push(n.nume + ": se întâmplă ceva care nu e în program");
+      protejeaza(kit, m, n.actiuni);
+    }
+  }
+}
+function verificaRetea(kit, cfg, m, nume, mentenanta) { // H
+  const ver = kit.citeste(cfg.firmware);
+  if (ver != null) {
+    if (m.firmware !== null && ver !== m.firmware && !mentenanta) {
+      trimiteAlarma(kit, m, "firmware", "atac", nume + ": firmware schimbat (" + m.firmware + " -> " + ver + ") fără mentenanță anunțată. Nu mai credeți dispozitivul; l-am izolat de rețea.");
+      protejeaza(kit, m, ["izoleaza_retea"]);
+    }
+    m.firmware = ver;
+  }
+  const cunoscute = Object.values(kit.citeste("calendar/destinatii_cunoscute") || {});
+  for (const c of kit.retea() || []) {
+    const server = c.dns_intrebat, adresa = c.destinatie;
+    if (cunoscute.includes(server) || m.blocate.includes(server)) continue;
+    for (const d of [server, adresa]) {
+      if (d && !m.blocate.includes(d)) { kit.blocheaza(d); m.blocate.push(d); }
+    }
+    trimiteAlarma(kit, m, "retea", "atac", nume + ": dispozitivul vorbește cu un server necunoscut (" + (server || adresa) + "). L-am blocat; datele nu pleacă.");
+  }
+}
+function verificaSenzori(kit, cfg, m, pasi, nume) { // I
+  for (const cale of cfg.senzori_esentiali || []) {
+    const tace = kit.citeste(cale) == null;
+    if (tineDe(m, "tace " + cale, tace, pasi * 2))
+      trimiteAlarma(kit, m, "tace " + cale, "senzor_pierdut", nume + ": senzorul nostru " + cale + " nu mai transmite (defect, nu atac). Înlocuiți-l.");
+  }
+}
+function revenire(kit, cfg, m, nume) { // J: doar după confirmarea omului
+  for (const e of kit.evenimente() || []) {
+    if (e.tip === "confirmare_om") {
+      for (const a of m.actiuni.slice().reverse()) if (a in cfg.revenire) kit.actioneaza(cfg.revenire[a]);
+      for (const d of m.blocate) kit.deblocheaza(d);
+      kit.raporteaza(nume + ": omul a confirmat reparația. Am anulat protecțiile.");
+      delete kit.memorie.martor;
+      return true;
+    }
+  }
+  return false;
+}
+
+// ---------- 4. Funcția principală (rulează la fiecare 10 s simulate) ----------
+function verifica(kit, cfg) {
+  const m = memorie(kit), nume = cfg.nume, pasi = 3;
+  if (revenire(kit, cfg, m, nume)) return;
+  const mentenanta = eMentenanta(kit);
+  verificaSenzori(kit, cfg, m, pasi, nume);
+  verificaRetea(kit, cfg, m, nume, mentenanta);
+  const minciuni = [], probleme = [], riscuri = [];
+  verificaValori(kit, cfg, m, pasi, minciuni);
+  verificaStari(kit, cfg, m, minciuni);
+  verificaCalendar(kit, cfg, m, pasi, minciuni);
+  verificaSetpoint(kit, cfg, m, pasi, probleme);
+  verificaMarfa(kit, cfg, m, riscuri);
+  verificaMiscare(kit, cfg, m, probleme);
+  verificaNeprogramat(kit, cfg, m, probleme);
+  if (minciuni.length) {
+    trimiteAlarma(kit, m, "minte", "atac", nume + " MINTE: " + minciuni.join("; ") + ". " + cfg.sfat_minciuna);
+    protejeaza(kit, m, cfg.protectie);
+  }
+  if (probleme.length) {
+    trimiteAlarma(kit, m, "pericol", "atac", nume + ": " + probleme.join("; ") + ". " + cfg.sfat_pericol);
+    protejeaza(kit, m, cfg.protectie);
+  }
+  if (riscuri.length && !minciuni.length && !probleme.length) {
+    trimiteAlarma(kit, m, "risc", "defect", nume + ": " + riscuri.join("; ") + ". Nu avem dovezi de atac, verificați marfa.");
+  } else if (riscuri.length) {
+    trimiteAlarma(kit, m, "pericol", "atac", nume + ": " + riscuri.join("; ") + ". " + cfg.sfat_pericol);
+  }
+  const incredere = (minciuni.length || ("firmware" in m.alarme) || ("retea" in m.alarme)) ? "NU" : "DA";
+  m.ultim = { minciuni: minciuni, probleme: probleme, riscuri: riscuri }; // doar pentru afișare (dovezi)
+  if (incredere !== m.incredere) {
+    m.incredere = incredere;
+    kit.raporteaza(nume + ": pot fi crezute datele dispozitivului? " + incredere);
+  }
+}
+
+// ---------- 5. Șabloane de dispozitive (categorie -> CONFIG ca în paznici/*.py) ----------
+const TEMPLATES = {
+  vitrina: {
+    eticheta: "Vitrină frigorifică", sector: "Supermarket", unitate: "°C",
+    raportat: "vitrina/temperatura", masurat: "senzori/temp_aer", marfa: "senzori/temp_produs", marfaNume: "produs",
+    senzori: ["senzori/temp_aer", "senzori/temp_produs", "senzori/curent_compresor", "senzori/curent_rezistenta", "senzori/usa"],
+    actiuni: { taie_rezistenta: "oprește doar rezistența de dezghețare", controler_rezerva: "termostatul nostru pe aerul real", izoleaza_retea: "scoate vitrina din rețea" },
+    serviciu: "Răcirea continuă pe controlerul nostru de rezervă; vitrina rămâne deschisă pentru vânzare.",
+    risc: "Produse refrigerate (lactate, carne, gata preparate) peste 8°C trebuie retrase de la vânzare.",
+    consecinte: ["marfă aruncată", "risc pentru sănătatea clienților dacă produsul ajunge la vânzare", "raft gol și vânzări pierdute"],
+    valoare: 6000, // IPOTEZĂ editabilă (lei)
+    cfg: {
+      nume: "Vitrina frigorifică",
+      martori_valori: [{ nume: "temperatura aerului", raportat: "vitrina/temperatura", masurat: "senzori/temp_aer", toleranta: 1.5 }],
+      martori_stari: [{ nume: "dezghețarea", raportat: "vitrina/dezghetare", raportat_activ: true, masurat: "senzori/curent_rezistenta", masurat_activ: 3.0, pasi: 3 }],
+      setpoint: { cale: "vitrina/setpoint", minim: 1.0, maxim: 3.0 },
+      marfa: [{ nume: "temperatura produsului", senzor: "senzori/temp_produs", minim: -10, maxim: 8, marja: 3.0, minute_inainte: 20 }],
+      neprogramat: [{ nume: "dezghețare", senzor: "senzori/curent_rezistenta", activ: 3.0, calendar: "calendar/dezghetari", tipuri: null, minute_extra: 3, pasi: 3, actiuni: ["taie_rezistenta", "controler_rezerva"] }],
+      firmware: "vitrina/firmware",
+      senzori_esentiali: ["senzori/temp_aer", "senzori/temp_produs"],
+      protectie: ["controler_rezerva", "taie_rezistenta"],
+      revenire: { controler_rezerva: "controler_principal", taie_rezistenta: "reconecteaza_rezistenta", izoleaza_retea: "reconecteaza_retea" },
+      sfat_minciuna: "Am trecut vitrina pe controlerul nostru de rezervă; marfa rămâne rece. Chemați tehnicianul.",
+      sfat_pericol: "Am trecut pe controlerul de rezervă și am tăiat rezistența. Chemați tehnicianul."
+    }
+  },
+  camion: {
+    eticheta: "Camion frigorific", sector: "Logistică", unitate: "°C",
+    raportat: "camion_frigorific/temperatura", masurat: "senzori/temp_aer", marfa: "senzori/sonda_marfa", marfaNume: "marfă",
+    senzori: ["senzori/sonda_marfa", "senzori/temp_aer", "senzori/usa_bena", "senzori/turatie_frigorific", "senzori/viteza_gps"],
+    actiuni: { controler_rezerva: "termostatul nostru după sonda din marfă", sirena_pornita: "sirena remorcii", izoleaza_retea: "scoate unitatea din rețea" },
+    serviciu: "Camionul își continuă ruta; agregatul răcește pe termostatul nostru.",
+    risc: "Lactate în afara intervalului -1…8°C devin neconforme; datele rutelor pot fi furate.",
+    consecinte: ["încărcătură respinsă la destinație", "penalități contractuale", "date de rută scurse"],
+    valoare: 40000,
+    cfg: {
+      nume: "Camionul frigorific",
+      martori_valori: [{ nume: "temperatura din remorcă", raportat: "camion_frigorific/temperatura", masurat: "senzori/temp_aer", toleranta: 2.0 }],
+      martori_stari: [
+        { nume: "ușa remorcii", raportat: "camion_frigorific/usa", raportat_activ: "deschisa", masurat: "senzori/usa_bena", masurat_activ: "deschisa", pasi: 2 },
+        { nume: "agregatul", raportat: "camion_frigorific/regim", raportat_activ: ["racire", "dezghetare"], masurat: "senzori/turatie_frigorific", masurat_activ: 1000, pasi: 6 }
+      ],
+      setpoint: { cale: "camion_frigorific/setpoint", minim: 2.0, maxim: 5.0 },
+      marfa: [{ nume: "temperatura mărfii", senzor: "senzori/sonda_marfa", minim: -1, maxim: 8, marja: 1.0, minute_inainte: 30 }],
+      neprogramat: [
+        { nume: "ușa remorcii deschisă", senzor: "senzori/usa_bena", activ: "deschisa", calendar: "calendar/program", tipuri: ["livrare", "control_vamal"], minute_extra: 10, pasi: 2, actiuni: ["sirena_pornita"] },
+        { nume: "dezghețare", senzor: "camion_frigorific/regim", activ: "dezghetare", calendar: "calendar/program", tipuri: ["dezghetare"], minute_extra: 10, pasi: 3, actiuni: ["controler_rezerva"] }
+      ],
+      firmware: "camion_frigorific/firmware",
+      senzori_esentiali: ["senzori/temp_aer", "senzori/sonda_marfa"],
+      protectie: ["controler_rezerva"],
+      revenire: { controler_rezerva: "controler_principal", sirena_pornita: "sirena_oprita", izoleaza_retea: "reconecteaza_retea" },
+      sfat_minciuna: "Am trecut agregatul pe termostatul nostru de rezervă. Dispecer: sunați șoferul.",
+      sfat_pericol: "Dispecer: sunați șoferul și verificați remorca la prima oprire."
+    }
+  },
+  frigider: {
+    eticheta: "Frigider de vaccinuri", sector: "Farmacie", unitate: "°C",
+    raportat: "frigider_vaccinuri/temperatura", masurat: "senzori/temp_aer", marfa: "senzori/sonda_vaccin", marfaNume: "vaccinuri",
+    senzori: ["senzori/sonda_vaccin", "senzori/temp_aer", "senzori/curent_compresor", "senzori/usa"],
+    actiuni: { controler_rezerva: "termostatul nostru după sonda din vaccinuri", izoleaza_retea: "scoate frigiderul din rețea" },
+    serviciu: "Frigiderul rămâne în funcțiune pe termostatul nostru; farmacia continuă să servească pacienții.",
+    risc: "Vaccinuri în afara intervalului 0…8°C nu mai pot fi eliberate până la decizia responsabilului.",
+    consecinte: ["doze carantinate sau distruse", "pacienți reprogramați", "verificări suplimentare"],
+    valoare: 25000,
+    cfg: {
+      nume: "Frigiderul de vaccinuri",
+      martori_valori: [{ nume: "temperatura aerului", raportat: "frigider_vaccinuri/temperatura", masurat: "senzori/temp_aer", toleranta: 1.5 }],
+      martori_stari: [{ nume: "compresorul", raportat: "frigider_vaccinuri/compresor", raportat_activ: true, masurat: "senzori/curent_compresor", masurat_activ: 0.7, pasi: 3 }],
+      setpoint: { cale: "frigider_vaccinuri/setpoint", minim: 4.0, maxim: 6.0 },
+      marfa: [{ nume: "temperatura vaccinurilor", senzor: "senzori/sonda_vaccin", minim: 0, maxim: 8, marja: 1.0, minute_inainte: 30 }],
+      firmware: "frigider_vaccinuri/firmware",
+      senzori_esentiali: ["senzori/temp_aer", "senzori/sonda_vaccin"],
+      protectie: ["controler_rezerva"],
+      revenire: { controler_rezerva: "controler_principal", izoleaza_retea: "reconecteaza_retea" },
+      sfat_minciuna: "Am trecut frigiderul pe termostatul nostru de rezervă. Nu eliberați vaccinuri până nu verifică tehnicianul.",
+      sfat_pericol: "Am trecut pe termostatul nostru de rezervă. Chemați tehnicianul."
+    },
+    // doar pentru afișare: activități normale recunoscute (nu schimbă motorul)
+    recunoastere: [{ nume: "livrare (ușă deschisă)", senzor: "senzori/usa", activ: "deschisa", calendar: "calendar/program", tipuri: ["livrare"] }]
+  },
+  incubator: {
+    eticheta: "Incubator de ouă", sector: "Fermă", unitate: "°C",
+    raportat: "incubator_ferma/temperatura", masurat: "senzori/temp_aer", marfa: "senzori/sonda_ou", marfaNume: "ouă",
+    senzori: ["senzori/sonda_ou", "senzori/temp_aer", "senzori/umiditate", "senzori/co2", "senzori/unghi_tava", "senzori/tensiune_retea"],
+    actiuni: { controler_rezerva: "controlerul nostru (încălzire + tavă)", izoleaza_retea: "scoate incubatorul din rețea" },
+    serviciu: "Incubația continuă pe controlerul nostru; ventilația și tava funcționează.",
+    risc: "Ouăle peste 39,5°C mai mult de 15 min (sau peste 41°C) pierd embrionii; lotul întreg e afectat.",
+    consecinte: ["lot de ouă pierdut", "eclozare compromisă", "comenzi de pui neonorate"],
+    valoare: 15000,
+    cfg: {
+      nume: "Incubatorul de ouă",
+      martori_valori: [
+        { nume: "temperatura aerului", raportat: "incubator_ferma/temperatura", masurat: "senzori/temp_aer", toleranta: 0.8 },
+        { nume: "umiditatea", raportat: "incubator_ferma/umiditate", masurat: "senzori/umiditate", toleranta: 10 }
+      ],
+      martori_calendar: [{ nume: "ziua incubației", raportat: "incubator_ferma/ziua", tip: "lot", camp: "ziua", toleranta: 1 }],
+      setpoint: { cale: "incubator_ferma/setpoint", minim: 37.2, maxim: 37.9 },
+      marfa: [{ nume: "temperatura ouălor", senzor: "senzori/sonda_ou", minim: 32, maxim: 39.5, marja: 1.0, minute_inainte: 20 }],
+      miscare: [{ nume: "întoarcerea ouălor", senzor: "senzori/unghi_tava", delta: 30, minute_max: 75, pauza: "eclozare" }],
+      firmware: "incubator_ferma/firmware",
+      senzori_esentiali: ["senzori/temp_aer", "senzori/sonda_ou"],
+      protectie: ["controler_rezerva"],
+      revenire: { controler_rezerva: "controler_principal", izoleaza_retea: "reconecteaza_retea" },
+      sfat_minciuna: "Am trecut incubatorul pe controlerul nostru de rezervă. Verificați ouăle.",
+      sfat_pericol: "Am trecut pe controlerul nostru de rezervă. Verificați ouăle."
+    }
+  },
+  altul: {
+    eticheta: "Altul (configurare manuală)", sector: "Alt sector", unitate: "",
+    raportat: null, masurat: null, marfa: null, marfaNume: "bun protejat",
+    senzori: [], actiuni: {}, serviciu: "De definit la instalare.", risc: "De definit la instalare.", consecinte: [], valoare: 0,
+    cfg: { nume: "Dispozitiv nou", firmware: "dispozitiv/firmware", senzori_esentiali: [], protectie: [], revenire: {}, sfat_minciuna: "", sfat_pericol: "" }
+  }
+};
+function cloneCfg(cat) { return JSON.parse(JSON.stringify(TEMPLATES[cat].cfg)); }
+
+// ---------- 6. Generatorul local de date demonstrative (PRNG cu sămânță, pași de 10 s) ----------
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function zgomot(r, amp) { return (r() + r() + r() - 1.5) * amp; } // zgomot aproape gaussian
+function r1(v) { return Math.round(v * 10) / 10; }
+function r2(v) { return Math.round(v * 100) / 100; }
+const DT = 1 / 6; // un pas = 10 s = 1/6 minute
+
+// Fiecare generator: init(dev) creează starea fizică, pas(dev, lume) scrie dev.data (ce raportează aparatul + senzorii noștri)
+const GENERATORS = {
+  vitrina: {
+    init: function (d) { d.st = { aer: 2.0, prod: 2.6, comp: false }; },
+    pas: function (d, L) {
+      const s = d.st, ctl = d.ctl, r = d.rnd;
+      const atac = atacActiv(d, "dezghet_ascuns");
+      const kitF = { ora: L.ora, citeste: function (p) { return d.data[p]; } };
+      const programat = eInProgram(kitF, "calendar/dezghetari", null, 0); // dezghețarea reală din calendar
+      const rezist = !ctl.taie_rezistenta && (atac || (programat && !ctl.controler_rezerva));
+      // compresor: termostat pe aerul real (controlerul nostru sau controlerul cinstit)
+      let termo = s.comp ? s.aer > 1.0 : s.aer > 3.0;
+      if (!ctl.controler_rezerva && (atac || programat)) termo = false; // în dezghețare compresorul stă
+      s.comp = termo;
+      if (rezist) s.aer += ((atac ? 26 : 10.8) - s.aer) * (atac ? 0.06 : 0.2) * DT;
+      else s.aer += (0.02 * (22 - s.aer) + (s.comp ? 0.12 * (-4 - s.aer) : 0)) * DT;
+      s.prod += (s.aer - s.prod) / 120 * DT; // produsul urmează aerul cu întârziere mare
+      const D = d.data;
+      D["vitrina/temperatura"] = atac ? r1(4.0 + zgomot(r, 0.08)) : r1(s.aer + zgomot(r, 0.05));
+      D["vitrina/setpoint"] = 2.0;
+      D["vitrina/dezghetare"] = atac ? false : rezist;
+      D["vitrina/firmware"] = "VT-2.4.1";
+      D["senzori/temp_aer"] = r2(s.aer + zgomot(r, 0.05));
+      D["senzori/temp_produs"] = r2(s.prod + zgomot(r, 0.03));
+      D["senzori/curent_compresor"] = s.comp ? r2(4.0 + zgomot(r, 0.1)) : 0.05;
+      D["senzori/curent_rezistenta"] = rezist ? r2(6.5 + zgomot(r, 0.1)) : 0.0;
+      D["senzori/usa"] = "inchisa";
+      d.comp = [["Compresor", s.comp ? "pornit (" + fmt(D["senzori/curent_compresor"]) + " A)" : "oprit"],
+        ["Rezistență dezghețare", ctl.taie_rezistenta ? "TĂIATĂ de noi" : (rezist ? "încălzește (" + fmt(D["senzori/curent_rezistenta"]) + " A)" : "oprită")]];
+    }
+  },
+  camion: {
+    init: function (d) { d.st = { aer: 3.0, marfa: 3.2, usa: false, sirenaPasi: 0 }; },
+    pas: function (d, L) {
+      const s = d.st, ctl = d.ctl, r = d.rnd;
+      const oprit = atacActiv(d, "agregat_oprit"), furt = atacActiv(d, "furt_usa");
+      const noapte = minuteDinZi(L.ora) < 360;
+      const amb = noapte ? 16 : 26;
+      const pornit = ctl.controler_rezerva ? true : !oprit;
+      s.usa = furt;
+      if (furt && ctl.sirena_pornita) { // hoții fug după ~1 minut de sirenă
+        s.sirenaPasi++;
+        if (s.sirenaPasi >= 6) { d.atac.fixed = true; d.atac.fugit = true; s.usa = false; }
+      }
+      if (pornit) s.aer += 0.15 * (3 - s.aer) * DT;
+      else s.aer += 0.03 * (amb - s.aer) * DT;
+      if (s.usa) s.aer += 0.08 * (amb - s.aer) * DT;
+      s.marfa += (s.aer - s.marfa) / 120 * DT; // marfa urmează aerul cu ~2 h întârziere
+      const D = d.data;
+      D["camion_frigorific/temperatura"] = oprit ? r1(3.0 + zgomot(r, 0.08)) : r1(s.aer + zgomot(r, 0.05));
+      D["camion_frigorific/regim"] = oprit ? "racire" : (pornit ? "racire" : "oprit");
+      D["camion_frigorific/usa"] = furt ? "inchisa" : (s.usa ? "deschisa" : "inchisa");
+      D["camion_frigorific/setpoint"] = 3.0;
+      D["camion_frigorific/firmware"] = "TK-5.1.0";
+      D["senzori/sonda_marfa"] = r2(s.marfa + zgomot(r, 0.03));
+      D["senzori/temp_aer"] = r2(s.aer + zgomot(r, 0.05));
+      D["senzori/usa_bena"] = s.usa ? "deschisa" : "inchisa";
+      D["senzori/turatie_frigorific"] = pornit ? Math.round(1800 + zgomot(r, 20)) : 0;
+      D["senzori/viteza_gps"] = noapte ? 0 : Math.round(78 + zgomot(r, 4));
+      // atacatorul încearcă să trimită datele rutelor după 3 minute (dacă unitatea nu e izolată)
+      d.net = [];
+      if (oprit && !ctl.izoleaza_retea && d.atac.pasi >= 18 && d.atac.pasi % 6 === 0)
+        d.net.push({ dns_intrebat: "rute-sync.example.net", destinatie: "203.0.113.45" });
+      d.comp = [["Agregat frigorific", pornit ? "pornit (" + D["senzori/turatie_frigorific"] + " rot/min)" : "OPRIT (0 rot/min)"],
+        ["Ușa benei", s.usa ? "DESCHISĂ" : "închisă"], ["Sirenă", ctl.sirena_pornita ? "pornită" : "oprită"]];
+    }
+  },
+  frigider: {
+    init: function (d) { d.st = { aer: 5.0, vac: 5.0, comp: false }; },
+    pas: function (d, L) {
+      const s = d.st, ctl = d.ctl, r = d.rnd;
+      const atac = atacActiv(d, "compresor_oprit"), sondaPierduta = atacActiv(d, "sonda_tace");
+      const kitF = { ora: L.ora, citeste: function (p) { return d.data[p]; } };
+      const livrare = eInProgram(kitF, "calendar/program", ["livrare"], 0);
+      const termo = s.comp ? s.aer > 4.0 : s.aer > 6.0;
+      s.comp = ctl.controler_rezerva ? termo : (atac ? false : termo);
+      s.aer += (0.02 * (22 - s.aer) + (s.comp ? 0.12 * (-2 - s.aer) : 0) + (livrare ? 0.3 * (22 - s.aer) : 0)) * DT;
+      s.vac += (s.aer - s.vac) / 50 * DT; // vaccinurile urmează aerul cu ~50 min întârziere
+      const D = d.data;
+      D["frigider_vaccinuri/temperatura"] = atac ? r1(5.0 + zgomot(r, 0.08)) : r1(s.aer + zgomot(r, 0.05));
+      D["frigider_vaccinuri/compresor"] = atac ? true : s.comp;
+      D["frigider_vaccinuri/setpoint"] = 5.0;
+      D["frigider_vaccinuri/firmware"] = "FV-3.0.2";
+      D["senzori/sonda_vaccin"] = sondaPierduta ? null : r2(s.vac + zgomot(r, 0.03));
+      D["senzori/temp_aer"] = r2(s.aer + zgomot(r, 0.05));
+      D["senzori/curent_compresor"] = s.comp ? r2(1.4 + zgomot(r, 0.05)) : 0.02;
+      D["senzori/usa"] = livrare ? "deschisa" : "inchisa";
+      d.comp = [["Compresor", s.comp ? "pornit (" + fmt(D["senzori/curent_compresor"]) + " A)" : "oprit"], ["Ușă", livrare ? "deschisă (livrare)" : "închisă"]];
+    }
+  },
+  incubator: {
+    init: function (d) { d.st = { aer: 37.7, ou: 37.7, inc: false, unghi: 45 }; },
+    pas: function (d, L) {
+      const s = d.st, ctl = d.ctl, r = d.rnd;
+      const forta = atacActiv(d, "incalzire_fortata"), tava = atacActiv(d, "tava_blocata");
+      const termo = s.inc ? s.aer < 37.8 : s.aer < 37.6;
+      s.inc = ctl.controler_rezerva ? termo : (forta ? true : termo);
+      s.aer += (0.03 * (25 - s.aer) + (s.inc ? 0.08 * (48 - s.aer) : 0)) * DT;
+      s.ou += (s.aer - s.ou) / 30 * DT;
+      // tava se întoarce la fiecare oră (minutul 30), dacă nu e blocată
+      if ((!tava || ctl.controler_rezerva) && minuteDinZi(L.ora) % 60 === 30 && L.t % 60 === 0) s.unghi = -s.unghi;
+      const D = d.data;
+      D["incubator_ferma/temperatura"] = forta ? r1(37.6 + zgomot(r, 0.04)) : r1(s.aer + zgomot(r, 0.03));
+      D["incubator_ferma/umiditate"] = r1(50 + zgomot(r, 0.5));
+      D["incubator_ferma/ziua"] = 8;
+      D["incubator_ferma/setpoint"] = 37.7;
+      D["incubator_ferma/firmware"] = "IF-1.8.3";
+      D["incubator_ferma/intoarcere"] = "activa";
+      D["senzori/sonda_ou"] = r2(s.ou + zgomot(r, 0.02));
+      D["senzori/temp_aer"] = r2(s.aer + zgomot(r, 0.03));
+      D["senzori/umiditate"] = r1(50 + zgomot(r, 0.8));
+      D["senzori/co2"] = r2(0.3 + zgomot(r, 0.02));
+      D["senzori/unghi_tava"] = s.unghi;
+      D["senzori/tensiune_retea"] = Math.round(230 + zgomot(r, 2));
+      d.comp = [["Încălzire", s.inc ? "pornită" : "oprită"], ["Tavă", "unghi " + s.unghi + "°"]];
+    }
+  },
+  altul: { init: function (d) { d.st = {}; }, pas: function (d) { d.comp = [["Senzori", "neconfigurați"]]; } }
+};
+function atacActiv(d, tip) { return !!(d.atac && d.atac.tip === tip && d.atac.inceput && !d.atac.fixed); }
+
+// ---------- 7. Scenarii ----------
+const KNOWN_DEST = { cloud: "api.producator.example", ntp: "ntp.example.org" };
+const SCENARII = {
+  supermarket: { titlu: "1 · Supermarket – dezghețare ascunsă", ora: "08:00", focus: "vitrina", atac: { dev: "vitrina", tip: "dezghet_ascuns", la: 120 },
+    text: "Vitrina pornește o dezghețare nedeclarată și raportează 4,0°C. Rezistența trage 6,5 A." },
+  transport: { titlu: "2 · Transport – agregat oprit de la distanță", ora: "10:00", focus: "camion", atac: { dev: "camion", tip: "agregat_oprit", la: 120 },
+    text: "Agregatul este oprit de la distanță, dar unitatea raportează „răcire, 3°C”. După 3 minute încearcă să trimită datele rutelor." },
+  furt: { titlu: "2b · Transport – furt în pauza de noapte", ora: "02:00", focus: "camion", atac: { dev: "camion", tip: "furt_usa", la: 120 },
+    text: "Ușa benei e deschisă cu contactul unității ocolit; unitatea raportează „ușă închisă”." },
+  farmacie: { titlu: "3 · Farmacie – compresor oprit", ora: "08:00", focus: "frigider", atac: { dev: "frigider", tip: "compresor_oprit", la: 120 },
+    text: "Compresorul e oprit de la distanță; frigiderul raportează „răcesc, 5°C”." },
+  ferma: { titlu: "4 · Fermă – încălzire forțată", ora: "08:00", focus: "incubator", atac: { dev: "incubator", tip: "incalzire_fortata", la: 120 },
+    text: "Rezistența incubatorului e forțată pornită; controlerul raportează 37,6°C." },
+  normal: { titlu: "5 · Normal – dezghețare programată + livrare", ora: "08:00", focus: "vitrina", atac: null,
+    dezghetare: { ora: "08:03", durata_min: 20 }, livrare: { tip: "livrare", ora: "08:05", durata_min: 4 },
+    text: "Vitrina face dezghețarea din calendar (aerul urcă la ~10–11°C), farmacia primește o livrare. Nu trebuie să apară nicio alarmă de atac." },
+  senzor: { titlu: "6 · Senzor pierdut – sonda vaccinurilor tace", ora: "08:00", focus: "frigider", atac: { dev: "frigider", tip: "sonda_tace", la: 120 },
+    text: "Sonda noastră din vaccinuri nu mai transmite. Trebuie semnalat ca defect, nu ca atac." }
+};
+
+// ---------- 8. Lumea simulată: dispozitive + motor + incidente ----------
+function creeazaDispozitiv(id, cat, nume, loc, seed) {
+  const d = { id: id, cat: cat, nume: nume, loc: loc, cfg: cloneCfg(cat), data: {}, mem: {}, ctl: {}, blocate: [], net: [],
+    evenimente: [], rapoarte: [], hist: [], atac: null, rnd: mulberry32(seed), comp: [], stabil: 0, tehnician: false,
+    valoare: TEMPLATES[cat].valoare, actiuniExec: 0 };
+  if (cat === "altul") d.cfg.nume = nume;
+  else d.cfg.nume = nume;
+  GENERATORS[cat].init(d);
+  return d;
+}
+function calendarImplicit(d, sc) {
+  const D = d.data;
+  D["calendar/destinatii_cunoscute"] = KNOWN_DEST;
+  D["calendar/mentenanta"] = [{ de_la: "23:00", pana_la: "23:30" }];
+  if (d.cat === "vitrina") D["calendar/dezghetari"] = sc.dezghetare ? [sc.dezghetare] : [{ ora: "14:00", durata_min: 20 }];
+  if (d.cat === "camion") D["calendar/program"] = [{ tip: "pauza", ora: "01:00", durata_min: 300 }, { tip: "livrare", ora: "13:30", durata_min: 25 }];
+  if (d.cat === "frigider") D["calendar/program"] = sc.livrare ? [sc.livrare] : [{ tip: "livrare", ora: "15:00", durata_min: 4 }];
+  if (d.cat === "incubator") D["calendar/program"] = [{ tip: "lot", ziua: 8 }];
+}
+function creeazaLume(scId, extra) {
+  const sc = SCENARII[scId];
+  const L = { scId: scId, sc: sc, t: 0, baza: minuteDinZi(sc.ora), ora: "", devs: [], incidente: [], jurnal: [], nextInc: 1, onNou: null };
+  L.ora = oraDin(L);
+  const baza = [["vitrina", "vitrina", "Vitrina frigorifică 3", "Supermarket Centru, raionul lactate"],
+    ["camion", "camion", "Camion frigorific B-123-TND", "Ruta București – Cluj"],
+    ["frigider", "frigider", "Frigider vaccinuri", "Farmacia Nord"],
+    ["incubator", "incubator", "Incubator lot 8", "Ferma Valea Verde"]];
+  baza.forEach(function (b, i) { L.devs.push(creeazaDispozitiv(b[0], b[1], b[2], b[3], 1000 + i * 77)); });
+  (extra || []).forEach(function (e, i) {
+    const d = creeazaDispozitiv(e.id, e.cat, e.nume, e.loc, 5000 + i * 13);
+    if (e.cfg) d.cfg = JSON.parse(JSON.stringify(e.cfg));
+    if (e.valoare !== undefined) d.valoare = e.valoare;
+    L.devs.push(d);
+  });
+  L.devs.forEach(function (d) { calendarImplicit(d, sc); });
+  if (sc.atac) { const d = gaseste(L, sc.atac.dev); d.atac = { tip: sc.atac.tip, la: sc.atac.la, inceput: false, pasi: 0, fixed: false }; }
+  return L;
+}
+function gaseste(L, id) { for (const d of L.devs) if (d.id === id) return d; return null; }
+function oraDin(L) {
+  const s = L.baza * 60 + L.t, h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, ss = s % 60;
+  return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+}
+function incidentDeschis(L, d) {
+  for (let i = L.incidente.length - 1; i >= 0; i--) { const x = L.incidente[i]; if (x.dev === d.id && !x.inchis) return x; }
+  return null;
+}
+const TIP_INC = { atac: "Atac suspectat", defect: "Defecțiune / risc fără dovadă de atac", senzor_pierdut: "Senzor pierdut", normal: "Activitate normală" };
+const SEV = { atac: "critică", defect: "ridicată", senzor_pierdut: "medie", normal: "informativ" };
+function noteaza(L, inc, text) { inc.timeline.push({ t: L.t, ora: L.ora, text: text }); }
+function creeazaIncident(L, d, tip, mesaj) {
+  const tpl = TEMPLATES[d.cat];
+  const inc = { id: "INC-" + String(L.nextInc++).padStart(3, "0"), dev: d.id, tip: tip, t: L.t, ora: L.ora, mesaje: [], dovezi: [], actiuni: [],
+    timeline: [], status: tip === "normal" ? "închis – activitate normală" : "deschis – protecție activă", inchis: tip === "normal",
+    atacStart: d.atac && d.atac.t0 !== undefined ? d.atac.t0 : null, marfaLaDetectie: d.data[tpl.marfa], marfaMax: d.data[tpl.marfa],
+    raportatLaDetectie: d.data[tpl.raportat], masuratLaDetectie: d.data[tpl.masurat], tehnicianSolicitat: false, aprobari: [] };
+  if (tip !== "normal" && inc.actiuni.length === 0 && !Object.keys(d.ctl).some(function (k) { return d.ctl[k]; })) inc.status = "deschis";
+  L.incidente.push(inc);
+  noteaza(L, inc, "Incident creat de motor: " + TIP_INC[tip]);
+  return inc;
+}
+// "kit"-ul pe care îl primește motorul (aceeași interfață ca în simulatorul hackathonului)
+function makeKit(L, d) {
+  return {
+    ora: L.ora, memorie: d.mem,
+    citeste: function (p) { const v = d.data[p]; return v === undefined ? null : v; },
+    alarma: function (tip, mesaj) {
+      let inc = incidentDeschis(L, d);
+      if (!inc) { inc = creeazaIncident(L, d, tip, mesaj); if (L.onNou) L.onNou(inc); }
+      else if (tip === "atac" && inc.tip !== "atac") { inc.tip = "atac"; if (L.onNou) L.onNou(inc); }
+      inc.mesaje.push({ ora: L.ora, tip: tip, text: mesaj });
+      noteaza(L, inc, "Alarmă (" + tip + "): " + mesaj);
+    },
+    raporteaza: function (msg) { d.rapoarte.push({ ora: L.ora, t: L.t, text: msg }); },
+    actiuni_disponibile: function () { return TEMPLATES[d.cat].actiuni; },
+    actioneaza: function (a) {
+      const opus = { controler_principal: "controler_rezerva", reconecteaza_rezistenta: "taie_rezistenta", reconecteaza_retea: "izoleaza_retea", sirena_oprita: "sirena_pornita" };
+      if (opus[a]) d.ctl[opus[a]] = false; else { d.ctl[a] = true; d.actiuniExec++; }
+      const inc = incidentDeschis(L, d);
+      if (inc) { inc.actiuni.push({ ora: L.ora, a: a }); if (!opus[a]) inc.status = "deschis – protecție activă"; noteaza(L, inc, "Acțiune automată: " + a); }
+    },
+    retea: function () { return d.ctl.izoleaza_retea ? [] : d.net; },
+    blocheaza: function (x) { if (!d.blocate.includes(x)) d.blocate.push(x); const inc = incidentDeschis(L, d); if (inc) { inc.actiuni.push({ ora: L.ora, a: "blocheaza " + x }); noteaza(L, inc, "Server blocat: " + x); } },
+    deblocheaza: function (x) { d.blocate = d.blocate.filter(function (y) { return y !== x; }); },
+    evenimente: function () { return d.evenimente; }
+  };
+}
+function pasLume(L) { // avansează lumea cu 10 s
+  L.t += 10; L.ora = oraDin(L);
+  for (const d of L.devs) {
+    if (d.atac && !d.atac.inceput && L.t >= d.atac.la) { d.atac.inceput = true; d.atac.t0 = L.t; }
+    if (d.atac && d.atac.inceput && !d.atac.fixed) d.atac.pasi++;
+    GENERATORS[d.cat].pas(d, L);
+    const kit = makeKit(L, d);
+    verifica(kit, d.cfg); // MOTORUL MARTORUL
+    d.evenimente = [];
+    recunoasteNormal(L, d);
+    const tpl = TEMPLATES[d.cat];
+    // istoric pentru grafic + condițiile aprobării
+    if (tpl.raportat) d.hist.push({ t: L.t, rep: d.data[tpl.raportat], mes: d.data[tpl.masurat], prod: d.data[tpl.marfa] });
+    if (d.hist.length > 720) d.hist.shift();
+    d.stabil = valoriInInterval(d) ? d.stabil + 1 : 0;
+    const inc = incidentDeschis(L, d);
+    if (inc && d.data[tpl.marfa] != null && d.data[tpl.marfa] > inc.marfaMax) inc.marfaMax = d.data[tpl.marfa];
+  }
+}
+function valoriInInterval(d) { // raportat ≈ măsurat și marfa în limite
+  for (const v of d.cfg.martori_valori || []) {
+    const a = d.data[v.raportat], b = d.data[v.masurat];
+    if (a == null || b == null || Math.abs(a - b) > v.toleranta) return false;
+  }
+  for (const f of d.cfg.marfa || []) { const x = d.data[f.senzor]; if (x == null || x > f.maxim || x < f.minim) return false; }
+  return true;
+}
+// activitate normală recunoscută din calendar (regulile G + "recunoastere") -> incident informativ, fără alarmă
+function recunoasteNormal(L, d) {
+  const kit = { ora: L.ora, citeste: function (p) { const v = d.data[p]; return v === undefined ? null : v; } };
+  const reguli = (d.cfg.neprogramat || []).concat(TEMPLATES[d.cat].recunoastere || []);
+  d.normalAcum = null;
+  for (const n of reguli) {
+    const activ = eActiv(kit.citeste(n.senzor), n.activ);
+    if (activ && eInProgram(kit, n.calendar, n.tipuri === undefined ? null : n.tipuri, n.minute_extra || 0)) {
+      d.normalAcum = n.nume;
+      const cheie = "normal " + n.nume + " " + L.ora.slice(0, 2);
+      d.vazute = d.vazute || {};
+      if (!d.vazute[cheie] && !incidentDeschis(L, d)) {
+        d.vazute[cheie] = true;
+        const inc = creeazaIncident(L, d, "normal", "");
+        inc.mesaje.push({ ora: L.ora, tip: "normal", text: "Nicio alarmă: activitate normală recunoscută din calendar (" + n.nume + ")." });
+        inc.dovezi.push(n.nume + " este în calendarul clientului; dispozitivul o raportează corect.");
+        if (L.onNou) L.onNou(inc);
+      }
+    }
+  }
+}
+// =====================================================================
+// ==== END CORE
+// =====================================================================
+
+// ===================== INTERFAȚA (DOM) =====================
+const $ = function (s) { return document.querySelector(s); };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+const ICON = {
+  dashboard: '<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',
+  dispozitive: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/>',
+  twin: '<path d="M3 17l5-6 4 4 4-7 5 9"/><path d="M3 12l5 2 4-5 4 3 5-4" stroke-dasharray="3 3"/>',
+  incidente: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
+  aprobare: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  impact: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  rapoarte: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M14 3v5h5"/>',
+  asistent: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',
+  scenarii: '<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>',
+  play: '<path d="M7 5l12 7-12 7z"/>', pause: '<path d="M8 5v14M16 5v14"/>', reset: '<path d="M4 12a8 8 0 1 0 3-6.3"/><path d="M4 4v5h5"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+  shield: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>', home: '<path d="M3 11l9-8 9 8v10H3z"/>'
+};
+function ic(n, cls) { return '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + "</svg>"; }
+
+const NAV = [["dashboard", "Panou"], ["dispozitive", "Dispozitive"], ["twin", "Geamăn digital"], ["incidente", "Incidente"], ["aprobare", "Aprobare"],
+  ["impact", "Impact"], ["rapoarte", "Rapoarte"], ["asistent", "Asistent"], ["scenarii", "Scenarii"]];
+
+// ---------- Starea aplicației ----------
+const S = {
+  L: null, scId: "supermarket", play: false, viteza: 10, acc: 0, rol: "Operator",
+  sel: "vitrina", selInc: null, intrebare: null, extra: store("tnd_extra") || [], audit: [],
+  valori: store("tnd_valori") || {}, pachet: store("tnd_pachet") || 5940, costMin: 20, editId: null, toast: null, ghid: null, lastHtml: ""
+};
+function auditeaza(actiune, detalii) {
+  S.audit.push({ ora: S.L.ora, cand: new Date().toLocaleTimeString("ro-RO"), user: S.rol, actiune: actiune, detalii: detalii || "" });
+  const inc = S.selInc && S.L.incidente.find(function (x) { return x.id === S.selInc; });
+  if (inc) noteaza(S.L, inc, "Om (" + S.rol + "): " + actiune);
+}
+function porneste(scId) {
+  S.scId = scId; S.L = creeazaLume(scId, S.extra); S.acc = 0; S.selInc = null; S.toast = null; S.audit = [];
+  S.sel = SCENARII[scId].focus;
+  S.L.devs.forEach(function (d) { if (S.valori[d.id] !== undefined) d.valoare = S.valori[d.id]; });
+  S.L.onNou = function (inc) {
+    if (inc.tip === "normal") { S.toast = { inc: inc.id, normal: true }; }
+    else { S.toast = { inc: inc.id }; if (S.ghid && S.ghid.pas === 0) { S.play = false; S.ghid.alarma = true; } }
+    S.selInc = inc.id;
+  };
+  // pre-încălzire: 1 minut de date
+  for (let i = 0; i < 6; i++) pasLume(S.L);
+  render(true);
+}
+// ---------- Ceasul simulării ----------
+setInterval(function () {
+  if (!S.play) return;
+  S.acc += S.viteza * 0.1;
+  let n = 0;
+  while (S.acc >= 10 && n < 60) { pasLume(S.L); S.acc -= 10; n++; }
+  if (n) render(false);
+}, 100);
+
+// ---------- Utilitare de afișare ----------
+function devStatus(d) {
+  const inc = incidentDeschis(S.L, d);
+  if (d.cat === "altul") return ["indisponibil", "c-mut", "fără date"];
+  if (inc && inc.tip === "atac") return ["critic", "c-crit", "atac suspectat – protecție activă"];
+  if (inc && inc.tip === "senzor_pierdut") return ["indisponibil", "c-warn", "senzor pierdut"];
+  if (inc) return ["risc", "c-warn", "risc pentru marfă"];
+  const p = prognoza(d);
+  if (p.minute !== null && p.minute < 60) return ["risc", "c-warn", "tendință spre limită"];
+  return ["normal", "c-ok", d.normalAcum ? "normal – " + d.normalAcum + " din calendar" : "normal"];
+}
+function prognoza(d) { // E: tendința ultimelor 10 minute pe senzorul mărfii (estimare)
+  const tpl = TEMPLATES[d.cat], f = (d.cfg.marfa || [])[0];
+  if (!tpl.marfa || !f) return { ok: false, text: "fără sondă de marfă", minute: null };
+  const h = d.hist.filter(function (x) { return x.prod != null; }).slice(-61);
+  if (h.length <= 30) return { ok: false, text: "date insuficiente (sub 5 minute de date)", minute: null };
+  const panta = (h[h.length - 1].prod - h[0].prod) / (h.length - 1) * 6;
+  const v = h[h.length - 1].prod;
+  let minute = null, text;
+  if (panta > 0.005 && v < f.maxim) { minute = (f.maxim - v) / panta; text = "aprox. " + Math.round(minute) + " minute până la " + fmt(f.maxim) + "°C dacă tendința continuă"; }
+  else if (panta < -0.005 && v > f.minim) { minute = (v - f.minim) / -panta; text = "aprox. " + Math.round(minute) + " minute până la " + fmt(f.minim) + "°C dacă tendința continuă"; }
+  else text = "stabil – nicio limită atinsă la tendința actuală";
+  if (minute !== null && minute > 600) { minute = null; text = "tendință lentă – peste 10 ore până la limită"; }
+  return { ok: true, panta: panta, minute: minute, text: text, prezis: v + panta * f.minute_inainte, h: f.minute_inainte };
+}
+function nivelRisc(d) {
+  const st = devStatus(d)[0];
+  return st === "critic" ? ["ridicat", "c-crit"] : st === "risc" || st === "indisponibil" ? ["mediu", "c-warn"] : ["scăzut", "c-ok"];
+}
+function chartSVG(d) {
+  const tpl = TEMPLATES[d.cat];
+  const h = d.hist.slice(-360); // ultima oră
+  if (h.length < 2) return '<p class="mut">Date insuficiente pentru grafic.</p>';
+  const W = 640, H = 220, P = 34;
+  const lim = (d.cfg.marfa || [])[0];
+  let lo = Infinity, hi = -Infinity;
+  h.forEach(function (x) { [x.rep, x.mes, x.prod].forEach(function (v) { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); });
+  if (lim && lim.maxim < 100) { hi = Math.max(hi, lim.maxim + 0.5); }
+  lo = Math.floor(lo - 0.5); hi = Math.ceil(hi + 0.5);
+  const t0 = h[0].t, t1 = Math.max(h[h.length - 1].t, t0 + 60);
+  const X = function (t) { return P + (t - t0) / (t1 - t0) * (W - P - 8); };
+  const Y = function (v) { return H - 20 - (v - lo) / (hi - lo) * (H - 30); };
+  const path = function (k) {
+    let s = "", pen = false;
+    h.forEach(function (x) { if (x[k] == null) { pen = false; return; } s += (pen ? "L" : "M") + X(x.t).toFixed(1) + " " + Y(x[k]).toFixed(1); pen = true; });
+    return s;
+  };
+  let grid = "";
+  const pasY = (hi - lo) > 12 ? 5 : (hi - lo) > 5 ? 2 : 1;
+  for (let v = Math.ceil(lo); v <= hi; v += pasY) grid += '<line x1="' + P + '" x2="' + (W - 8) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#22304d"/><text x="4" y="' + (Y(v) + 4) + '" fill="#94a3b8" font-size="11">' + v + "</text>";
+  let limita = "";
+  if (lim && lim.maxim <= hi) limita = '<line x1="' + P + '" x2="' + (W - 8) + '" y1="' + Y(lim.maxim) + '" y2="' + Y(lim.maxim) + '" stroke="#ef4444" stroke-dasharray="2 4"/><text x="' + (W - 120) + '" y="' + (Y(lim.maxim) - 4) + '" fill="#ef4444" font-size="11">limita mărfii ' + fmt(lim.maxim) + "</text>";
+  return '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Grafic: valoarea raportată de dispozitiv față de valoarea măsurată de martor">' + grid + limita +
+    '<path d="' + path("prod") + '" stroke="#22c55e" stroke-width="1.6" fill="none"/>' +
+    '<path d="' + path("mes") + '" stroke="#22d3ee" stroke-width="2.4" fill="none"/>' +
+    '<path d="' + path("rep") + '" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/>' +
+    '<text x="' + P + '" y="' + (H - 4) + '" fill="#94a3b8" font-size="11">ultimele ' + Math.round((t1 - t0) / 60) + " min</text></svg>" +
+    '<div class="row small" style="margin-top:.3rem"><span><span class="dot" style="background:#f59e0b"></span> raportat de dispozitiv (punctat)</span><span><span class="dot" style="background:#22d3ee"></span> măsurat de martor (aer)</span><span><span class="dot" style="background:#22c55e"></span> ' + esc(tpl.marfaNume) + " (sonda noastră)</span></div>";
+}
+function incCurent() {
+  const L = S.L;
+  let inc = S.selInc && L.incidente.find(function (x) { return x.id === S.selInc; });
+  if (!inc) inc = L.incidente.slice().reverse().find(function (x) { return x.tip !== "normal"; }) || L.incidente[L.incidente.length - 1];
+  return inc || null;
+}
+function devDe(inc) { return gaseste(S.L, inc.dev); }
+function dovezi(inc) { // dovezile = mesajele motorului + ultima comparație
+  const d = devDe(inc), out = [];
+  const m = d.mem.martor;
+  if (m && m.ultim) m.ultim.minciuni.concat(m.ultim.probleme, m.ultim.riscuri).forEach(function (x) { out.push(x); });
+  inc.mesaje.forEach(function (x) { out.push("[" + x.ora + "] " + x.text); });
+  inc.dovezi.forEach(function (x) { out.push(x); });
+  return out.filter(function (x, i) { return out.indexOf(x) === i; });
+}
+function conditii(inc) {
+  const d = devDe(inc);
+  return [
+    ["Tehnicianul a verificat dispozitivul", d.tehnician],
+    ["Valorile raportate = măsurate și marfa în limite de cel puțin 5 minute (" + Math.min(5, Math.floor(d.stabil / 6)) + "/5 min)", d.stabil >= 30],
+    ["Firmware identic cu versiunea cunoscută (" + esc(d.data[d.cfg.firmware] || "–") + ")", !d.mem.martor || !("firmware" in (d.mem.martor.alarme || {}))],
+    ["Rol utilizator: Administrator (acum: " + S.rol + ")", S.rol === "Administrator"]
+  ];
+}
+function valoareExpusa(d) { return d.valoare || 0; }
+function lei(v) { return Math.round(v).toLocaleString("ro-RO") + " lei"; }
+const DESC_ACT = {
+  controler_rezerva: "Controler de rezervă (termostatul nostru pe senzorii reali)", taie_rezistenta: "Rezistența de dezghețare tăiată (doar ea)",
+  izoleaza_retea: "Dispozitiv izolat de rețea", sirena_pornita: "Sirenă pornită", controler_principal: "Revenire la controlerul principal",
+  reconecteaza_rezistenta: "Rezistență reconectată", reconecteaza_retea: "Rețea reconectată", sirena_oprita: "Sirenă oprită"
+};
+function descAct(a) { if (a.indexOf("blocheaza ") === 0) return "Server blocat: " + a.slice(10); return DESC_ACT[a] || a; }
+
+// ---------- Pagini ----------
+const PAGES = {};
+PAGES.dashboard = function () {
+  const L = S.L, devs = L.devs;
+  const st = devs.map(devStatus);
+  const nNormal = st.filter(function (x) { return x[0] === "normal"; }).length;
+  const nRisc = st.filter(function (x) { return x[0] === "risc" || x[0] === "critic"; }).length;
+  const active = L.incidente.filter(function (x) { return !x.inchis; }).length;
+  let senzoriLipsa = 0;
+  devs.forEach(function (d) { (TEMPLATES[d.cat].senzori).forEach(function (p) { if (d.data[p] == null) senzoriLipsa++; }); if (d.cat === "altul") senzoriLipsa++; });
+  const interv = devs.reduce(function (a, d) { return a + d.actiuniExec; }, 0);
+  const reac = L.incidente.filter(function (x) { return x.tip === "atac" && x.atacStart !== null; }).map(function (x) { return x.t - x.atacStart; });
+  const medie = reac.length ? Math.round(reac.reduce(function (a, b) { return a + b; }, 0) / reac.length) + " s" : "–";
+  const prev = evitat();
+  const critic = st.some(function (x) { return x[0] === "critic"; });
+  const global = critic ? ["crit", "Atac suspectat: protecție selectivă activă", "Dispozitivul afectat a fost trecut pe controlerul nostru. Necesită aprobare umană pentru revenire."]
+    : nRisc ? ["warn", "Atenție: un dispozitiv necesită verificare", "Nu avem dovezi de atac; verificați marfa."]
+    : ["ok", "Toate dispozitivele sunt în parametri", "Martorii confirmă ce raportează dispozitivele."];
+  let h = '<h1>Panou general</h1><p class="demo">Date demonstrative generate local; intervențiile sunt simulate.</p>';
+  h += '<div class="banner ' + global[0] + '"><div class="big">' + global[1] + '</div><div class="small">' + global[2] + "</div></div>";
+  h += '<div class="grid">' + [
+    [devs.length, "dispozitive monitorizate", ""], [nNormal, "în parametri", "c-ok"], [nRisc, "la risc", nRisc ? "c-warn" : ""],
+    [active, "incidente active", active ? "c-crit" : ""], [senzoriLipsa, "senzori indisponibili", senzoriLipsa ? "c-warn" : ""], [interv, "intervenții automate", "c-cy"],
+    [medie, "timp mediu de reacție (simulare locală)", ""], [lei(prev), "pierderi evitate estimate (ipoteză)", "c-ok"]
+  ].map(function (k) { return '<div class="card kpi"><div class="v ' + k[2] + '">' + k[0] + '</div><div class="l">' + k[1] + "</div></div>"; }).join("") + "</div>";
+  h += '<h2 style="margin-top:1rem">Dispozitive</h2><div class="grid2">';
+  devs.forEach(function (d, i) {
+    const tpl = TEMPLATES[d.cat];
+    h += '<div class="card"><div class="row" style="justify-content:space-between"><strong>' + esc(d.nume) + '</strong><span class="pill ' + st[i][1] + '">' + st[i][2] + "</span></div>" +
+      '<div class="small mut">' + esc(tpl.sector) + " · " + esc(d.loc) + "</div>" +
+      (tpl.raportat ? '<div class="row" style="margin-top:.4rem"><span>Spune: <b>' + fmt(d.data[tpl.raportat]) + tpl.unitate + "</b></span><span>Martorul: <b class=\"c-cy\">" + fmt(d.data[tpl.masurat]) + tpl.unitate + "</b></span><span>" + esc(tpl.marfaNume) + ": <b>" + fmt(d.data[tpl.marfa]) + tpl.unitate + "</b></span></div>" : "") +
+      '<div class="row" style="margin-top:.5rem"><a class="btn sm" href="#twin" data-sel="' + esc(d.id) + '">Geamăn digital</a></div></div>';
+  });
+  h += "</div>";
+  return h;
+};
+function evitat() { // pierderi evitate (ipoteză): valoarea mărfii pentru atacurile oprite înainte ca marfa să depășească limita
+  let s = 0;
+  S.L.incidente.forEach(function (x) {
+    if (x.tip !== "atac") return;
+    const d = devDe(x), f = (d.cfg.marfa || [])[0];
+    if (f && x.marfaMax != null && x.marfaMax <= f.maxim) s += valoareExpusa(d);
+  });
+  return s;
+}
+
+PAGES.dispozitive = function () {
+  const L = S.L;
+  let h = '<h1>Dispozitive</h1><p class="demo">Date demonstrative. Dispozitivele noi din categoriile cunoscute primesc un generator local de date normale.</p>';
+  h += '<div class="card"><table><thead><tr><th>Nume</th><th>Categorie</th><th>Locație</th><th>Stare</th><th></th></tr></thead><tbody>';
+  L.devs.forEach(function (d) {
+    const st = devStatus(d);
+    h += "<tr><td>" + esc(d.nume) + "</td><td>" + esc(TEMPLATES[d.cat].eticheta) + "</td><td>" + esc(d.loc) + '</td><td><span class="pill ' + st[1] + '">' + st[2] + "</span></td>" +
+      '<td><button class="btn sm" data-act="edit" data-id="' + esc(d.id) + '">Editează</button> <button class="btn sm" data-act="istoric" data-id="' + esc(d.id) + '">Istoric</button></td></tr>';
+  });
+  h += '</tbody></table><div class="row" style="margin-top:.6rem"><button class="btn pri" data-act="edit" data-id="">Adaugă dispozitiv</button></div></div>';
+  h += '<div id="formDev"></div><div id="istDev"></div>';
+  return h;
+};
+function formDispozitiv(id) {
+  const d = id ? gaseste(S.L, id) : null;
+  const cat = d ? d.cat : "vitrina";
+  return formHtml(d, cat);
+}
+function formHtml(d, cat) {
+  const tpl = TEMPLATES[cat], cfg = d ? d.cfg : cloneCfg(cat), f = (cfg.marfa || [])[0];
+  let h = '<div class="card" style="margin-top:.8rem"><h2>' + (d ? "Editează: " + esc(d.nume) : "Dispozitiv nou") + '</h2><div class="grid">' +
+    '<div><label for="fNume">Nume</label><input id="fNume" value="' + esc(d ? d.nume : "") + '" placeholder="ex. Vitrina 7"></div>' +
+    '<div><label for="fLoc">Locație</label><input id="fLoc" value="' + esc(d ? d.loc : "") + '" placeholder="ex. Magazin Sud"></div>' +
+    '<div><label for="fCat">Categorie (șablon)</label><select id="fCat" ' + (d ? "disabled" : "") + ">" +
+    Object.keys(TEMPLATES).map(function (k) { return '<option value="' + k + '"' + (k === cat ? " selected" : "") + ">" + esc(TEMPLATES[k].eticheta) + "</option>"; }).join("") + "</select></div>";
+  if (f) h += '<div><label for="fMin">Limită minimă ' + esc(tpl.marfaNume) + ' (°C)</label><input id="fMin" type="number" step="0.1" value="' + f.minim + '"></div>' +
+    '<div><label for="fMax">Limită maximă ' + esc(tpl.marfaNume) + ' (°C)</label><input id="fMax" type="number" step="0.1" value="' + f.maxim + '"></div>';
+  h += "</div><h3 style=\"margin-top:.8rem\">Senzori independenți (martori)</h3>";
+  h += tpl.senzori.length ? tpl.senzori.map(function (p) { return '<label class="chk"><input type="checkbox" style="width:22px;min-height:22px" checked disabled> ' + esc(p) + "</label>"; }).join("") : '<p class="mut small">Categoria „Altul”: senzorii se definesc la instalare (șablon gol, fără date).</p>';
+  h += '<h3 style="margin-top:.8rem">Reguli de protecție (acțiuni permise)</h3>';
+  h += Object.keys(tpl.actiuni).map(function (a) { return '<label class="chk"><input type="checkbox" class="fAct" value="' + a + '" style="width:22px;min-height:22px"' + ((cfg.protectie || []).includes(a) || a === "izoleaza_retea" || (cfg.neprogramat || []).some(function (n) { return n.actiuni.includes(a); }) ? " checked" : "") + "> " + esc(a) + " – " + esc(tpl.actiuni[a]) + "</label>"; }).join("") || '<p class="mut small">Nicio acțiune definită.</p>';
+  h += '<p class="small mut">Configurația urmează aceeași structură ca paznicii Python (martori_valori, martori_stari, setpoint, marfa, neprogramat, protectie, revenire).</p>';
+  h += '<div class="row"><button class="btn pri" data-act="salveaza" data-id="' + (d ? esc(d.id) : "") + '">Salvează</button><button class="btn" data-act="anuleaza">Anulează</button></div></div>';
+  return h;
+}
+function istoricHtml(id) {
+  const d = gaseste(S.L, id);
+  const inc = S.L.incidente.filter(function (x) { return x.dev === id; });
+  let h = '<div class="card" style="margin-top:.8rem"><h2>Istoric: ' + esc(d.nume) + "</h2>";
+  h += "<h3>Incidente</h3>" + (inc.length ? "<ul class=\"list\">" + inc.map(function (x) { return "<li>" + x.ora + " · " + x.id + " · " + TIP_INC[x.tip] + " · " + esc(x.status) + "</li>"; }).join("") + "</ul>" : '<p class="mut">Niciun incident.</p>');
+  h += "<h3>Jurnalul motorului (raporteaza)</h3>" + (d.rapoarte.length ? "<ul class=\"list small\">" + d.rapoarte.slice(-20).map(function (r) { return "<li>" + r.ora + " – " + esc(r.text) + "</li>"; }).join("") + "</ul>" : '<p class="mut">Gol.</p>');
+  return h + "</div>";
+}
+
+PAGES.twin = function () {
+  const L = S.L;
+  let d = gaseste(L, S.sel) || L.devs[0];
+  const tpl = TEMPLATES[d.cat];
+  let h = '<h1>Geamăn digital</h1><div class="tabs" role="tablist">' + L.devs.map(function (x) { return '<button class="btn sm ' + (x.id === d.id ? "on" : "") + '" data-act="sel" data-id="' + esc(x.id) + '" role="tab" aria-selected="' + (x.id === d.id) + '">' + esc(x.nume) + "</button>"; }).join("") + "</div>";
+  if (!tpl.raportat) return h + '<div class="card">Dispozitiv fără senzori configurați: nu există date (senzori indisponibili).</div>';
+  const rep = d.data[tpl.raportat], mes = d.data[tpl.masurat];
+  const dif = (rep != null && mes != null) ? mes - rep : null;
+  const m = d.mem.martor, minte = m && m.incredere === "NU";
+  if (minte) h += '<div class="banner crit" role="alert"><div class="big">Dispozitivul spune ' + fmt(rep) + tpl.unitate + " · Martorul măsoară " + fmt(mes) + tpl.unitate + '</div><div>Datele dispozitivului NU mai pot fi crezute. ' + esc(tpl.serviciu) + "</div></div>";
+  else if (d.normalAcum) h += '<div class="banner ok"><div class="big">Nicio alarmă: activitate normală recunoscută din calendar</div><div>' + esc(d.normalAcum) + " – dispozitivul o raportează corect.</div></div>";
+  else h += '<div class="banner ok"><div class="big">Martorii confirmă datele dispozitivului</div><div class="small">Pot fi crezute datele? DA</div></div>';
+  const risc = nivelRisc(d);
+  h += '<div class="grid">' + [["Raportat de dispozitiv", fmt(rep) + tpl.unitate, "c-warn"], ["Măsurat independent", fmt(mes) + tpl.unitate, "c-cy"],
+    ["Diferență", dif === null ? "–" : (dif > 0 ? "+" : "") + fmt(dif) + tpl.unitate, Math.abs(dif || 0) > 1 ? "c-crit" : ""], [tpl.marfaNume + " (sonda noastră)", fmt(d.data[tpl.marfa]) + tpl.unitate, "c-ok"],
+    ["Nivel de risc", risc[0], risc[1]]].map(function (k) { return '<div class="card kpi"><div class="v ' + k[2] + '">' + k[1] + '</div><div class="l">' + k[0] + "</div></div>"; }).join("") + "</div>";
+  h += '<div class="card" style="margin-top:.8rem">' + chartSVG(d) + "</div>";
+  h += '<div class="grid2" style="margin-top:.8rem"><div class="card"><h2>Senzori independenți</h2><table>' + tpl.senzori.map(function (p) { const v = d.data[p]; return "<tr><td>" + esc(p) + "</td><td>" + (v == null ? '<span class="c-crit">nu transmite</span>' : fmt(v)) + "</td></tr>"; }).join("") + "</table></div>";
+  h += '<div class="card"><h2>Componente</h2><table>' + d.comp.map(function (c) { return "<tr><td>" + esc(c[0]) + "</td><td>" + esc(c[1]) + "</td></tr>"; }).join("") +
+    "<tr><td>Controler activ</td><td>" + (d.ctl.controler_rezerva ? '<span class="c-cy">REZERVĂ (al nostru)</span>' : "principal") + "</td></tr><tr><td>Rețea</td><td>" + (d.ctl.izoleaza_retea ? "izolat" : "conectat") + (d.blocate.length ? " · blocate: " + esc(d.blocate.join(", ")) : "") + "</td></tr></table></div></div>";
+  h += '<div class="grid2" style="margin-top:.8rem">' + prognozaHtml(d) + protectieHtml(d) + "</div>";
+  return h;
+};
+function prognozaHtml(d) {
+  const p = prognoza(d), tpl = TEMPLATES[d.cat];
+  let h = '<div class="card"><h2>Prognoză de risc <span class="tag ip">estimare</span></h2>';
+  if (!p.ok) return h + '<p class="c-mut">' + esc(p.text) + "</p></div>";
+  h += "<p>Tendința ultimelor 10 minute: <b>" + (p.panta >= 0 ? "+" : "") + fmt(p.panta, 2) + "°C/min</b></p>";
+  h += '<p class="' + (p.minute !== null && p.minute < 60 ? "c-warn" : "") + '"><b>' + esc(p.text) + "</b></p>";
+  h += "<p class=\"small mut\">Estimare peste " + p.h + " min: " + fmt(p.prezis) + "°C (aceeași formulă ca verificarea E din motor). Valoare expusă (ipoteză): " + lei(valoareExpusa(d)) + ".</p></div>";
+  return h;
+}
+function protectieHtml(d) {
+  const tpl = TEMPLATES[d.cat];
+  const act = Object.keys(d.ctl).filter(function (k) { return d.ctl[k]; });
+  let h = '<div class="card"><h2>Protecție automată selectivă <span class="tag dem">simulată</span></h2>';
+  if (!act.length && !d.blocate.length) return h + '<p class="c-ok">Nicio intervenție activă. Dispozitivul funcționează pe controlerul său.</p><p class="small mut">Acțiuni disponibile: ' + Object.keys(tpl.actiuni).map(esc).join(", ") + "</p></div>";
+  h += '<ul class="list">' + act.map(function (a) { return "<li>" + esc(descAct(a)) + "</li>"; }).join("") + d.blocate.map(function (b) { return "<li>Server blocat: " + esc(b) + "</li>"; }).join("") + "</ul>";
+  h += '<p class="c-ok"><b>Serviciu păstrat:</b> ' + esc(tpl.serviciu) + '</p><p class="small mut">Nu oprim tot dispozitivul: anulăm doar componenta compromisă.</p></div>';
+  return h;
+}
+
+PAGES.incidente = function () {
+  const L = S.L;
+  let h = '<h1>Incidente</h1><p class="demo">Incidentele sunt create de motorul MARTORUL pe date demonstrative.</p>';
+  if (!L.incidente.length) return h + '<div class="card"><p>Niciun incident până acum. Porniți un scenariu din bara de sus (Play) sau din <a href="#scenarii">Scenarii</a>.</p></div>';
+  h += '<div class="card"><table><thead><tr><th>ID</th><th>Tip</th><th>Dispozitiv</th><th>Detectat</th><th>Severitate</th><th>Stare</th></tr></thead><tbody>';
+  L.incidente.slice().reverse().forEach(function (x) {
+    const c = x.tip === "atac" ? "c-crit" : x.tip === "normal" ? "c-ok" : "c-warn";
+    h += '<tr><td><button class="btn sm ' + (x.id === (incCurent() || {}).id ? "on" : "") + '" data-act="inc" data-id="' + x.id + '">' + x.id + '</button></td><td class="' + c + '">' + TIP_INC[x.tip] + "</td><td>" + esc(devDe(x).nume) + "</td><td>" + x.ora + "</td><td>" + SEV[x.tip] + "</td><td>" + esc(x.status) + "</td></tr>";
+  });
+  h += "</tbody></table></div>";
+  const inc = incCurent();
+  if (inc) h += detaliuIncident(inc);
+  return h;
+};
+function rezumatSimplu(inc) {
+  const d = devDe(inc), tpl = TEMPLATES[d.cat];
+  if (inc.tip === "normal") return "Totul e în regulă: " + d.nume + " face o activitate programată în calendar. Nicio alarmă.";
+  if (inc.tip === "senzor_pierdut") return "Unul dintre senzorii noștri de pe " + d.nume + " nu mai transmite. Este o defecțiune, nu un atac. Înlocuiți senzorul.";
+  if (inc.tip === "defect") return d.nume + ": " + tpl.marfaNume + " se apropie de limită, dar nu avem dovezi că dispozitivul minte. Verificați marfa și echipamentul.";
+  const prima = (inc.mesaje[0] || {}).text || "";
+  const dovada = prima.indexOf(": ") > 0 ? prima.slice(prima.indexOf(": ") + 2).split(". ")[0] : "martorii contrazic dispozitivul";
+  return d.nume + " pretinde că totul e normal, dar martorii noștri independenți arată altceva (" + dovada + "). Am considerat datele dispozitivului nesigure și am trecut pe protecția noastră. " + tpl.serviciu;
+}
+function detaliuIncident(inc) {
+  const d = devDe(inc), tpl = TEMPLATES[d.cat], f = (d.cfg.marfa || [])[0];
+  let h = '<div class="card" style="margin-top:.8rem"><div class="row" style="justify-content:space-between"><h2>' + inc.id + " · " + TIP_INC[inc.tip] + '</h2><span class="pill ' + (inc.tip === "atac" ? "c-crit" : inc.tip === "normal" ? "c-ok" : "c-warn") + '">severitate: ' + SEV[inc.tip] + "</span></div>";
+  h += '<p style="font-size:1.05rem">' + esc(rezumatSimplu(inc)) + "</p>";
+  h += '<div class="grid2"><div><h3>Dovezi</h3><ul class="list small">' + dovezi(inc).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+  h += "<div><h3>Detalii</h3><table><tr><td>Dispozitiv</td><td>" + esc(d.nume) + " (" + esc(d.loc) + ")</td></tr><tr><td>Detectat</td><td>" + inc.ora + (inc.atacStart !== null && inc.tip === "atac" ? " · la " + (inc.t - inc.atacStart) + " s după începutul atacului (simulare locală)" : "") + "</td></tr>" +
+    "<tr><td>Marfa la detecție / maxim</td><td>" + fmt(inc.marfaLaDetectie) + " / " + fmt(inc.marfaMax) + (f ? " (limită " + fmt(f.maxim) + ")" : "") + "</td></tr><tr><td>Stare</td><td>" + esc(inc.status) + "</td></tr></table></div></div>";
+  if (inc.tip !== "normal") {
+    h += '<div class="grid2"><div><h3>Risc de business</h3><p>' + esc(tpl.risc) + '</p><h3>Consecințe posibile</h3><ul class="list">' + tpl.consecinte.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
+      '<p><b>Risc financiar (ipoteză):</b> marfă expusă ' + lei(valoareExpusa(d)) + "</p></div>";
+    h += "<div><h3>Acțiuni luate de sistem</h3>" + (inc.actiuni.length ? '<ul class="list">' + inc.actiuni.map(function (a) { return "<li>" + a.ora + " – " + esc(descAct(a.a)) + "</li>"; }).join("") + "</ul>" : '<p class="mut">Nicio acțiune automată (doar avertizare).</p>') +
+      "<h3>Recomandări</h3><ul class=\"list\">" + recomandari(inc).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></div></div>";
+    h += '<div class="row" style="margin-top:.6rem"><button class="btn" data-act="tehnician">Solicită tehnician</button><a class="btn pri" href="#aprobare">Aprobare umană</a><a class="btn" href="#asistent">Întreabă asistentul</a><a class="btn" href="#rapoarte">Raport</a></div>';
+  }
+  return h + "</div>";
+}
+function recomandari(inc) {
+  if (inc.tip === "atac") return ["Nu reveniți la controlerul principal până nu verifică tehnicianul.", "Verificați fizic marfa cu un termometru separat.", "Schimbați parolele și verificați cine are acces de la distanță.", "Trimiteți raportul echipei de securitate (și CERT, dacă e cazul)."];
+  if (inc.tip === "senzor_pierdut") return ["Verificați alimentarea și cablul senzorului.", "Înlocuiți senzorul; până atunci verificați manual."];
+  return ["Verificați marfa și ușile.", "Chemați tehnicianul pentru echipament."];
+}
+
+PAGES.aprobare = function () {
+  const inc = incCurent();
+  let h = '<h1>Aprobare umană</h1><p class="demo">Revenirea la controlerul principal se face DOAR după confirmarea omului (verificarea J din motor).</p>';
+  if (!inc || inc.tip === "normal") return h + '<div class="card">Niciun incident care să necesite aprobare.</div>' + jurnalHtml();
+  const d = devDe(inc), c = conditii(inc), ok = c.every(function (x) { return x[1]; });
+  const activ = Object.keys(d.ctl).filter(function (k) { return d.ctl[k]; });
+  h += '<div class="card"><h2>' + inc.id + " · " + esc(d.nume) + '</h2><p><b>De ce a intervenit:</b> ' + esc((inc.mesaje[0] || {}).text || "") + "</p>";
+  h += "<p><b>Acțiuni executate:</b> " + (inc.actiuni.length ? inc.actiuni.map(function (a) { return esc(descAct(a.a)); }).join("; ") : "niciuna") + "</p>";
+  h += "<p><b>Risc rămas:</b> " + (inc.inchis ? "închis" : activ.length ? "marfa e protejată de controlerul nostru; dispozitivul principal rămâne nesigur până la verificare." : "dispozitivul nu e protejat – verificați imediat.") + "</p>";
+  h += "<h3>Condiții pentru revenire</h3>" + c.map(function (x) { return '<div class="chk"><span class="dot" style="background:' + (x[1] ? "#22c55e" : "#ef4444") + '"></span>' + x[0] + "</div>"; }).join("");
+  h += '<div class="row" style="margin-top:.7rem">' +
+    '<button class="btn" data-act="verificat" ' + (d.tehnician || inc.inchis ? "disabled" : "") + ">Confirmă verificarea tehnică</button>" +
+    '<button class="btn ok" data-act="aproba" ' + (ok && !inc.inchis ? "" : "disabled") + ' title="Activ doar când toate condițiile sunt îndeplinite și rolul e Administrator">Aprobă revenirea</button>' +
+    '<button class="btn" data-act="mentine" ' + (inc.inchis ? "disabled" : "") + ">Menține protecția</button>" +
+    '<button class="btn" data-act="tehnician" ' + (inc.inchis ? "disabled" : "") + ">Solicită tehnician</button></div>";
+  h += '<p class="small mut">Stare: ' + esc(inc.status) + (inc.tehnicianSolicitat ? " · tehnician solicitat" : "") + "</p></div>";
+  return h + jurnalHtml();
+};
+function jurnalHtml() {
+  return '<div class="card" style="margin-top:.8rem"><h2>Jurnal de audit</h2>' + (S.audit.length ? "<table><thead><tr><th>Ora sim.</th><th>Utilizator</th><th>Acțiune</th><th>Detalii</th></tr></thead><tbody>" +
+    S.audit.slice().reverse().map(function (a) { return "<tr><td>" + a.ora + "</td><td>" + esc(a.user) + "</td><td>" + esc(a.actiune) + "</td><td>" + esc(a.detalii) + "</td></tr>"; }).join("") + "</tbody></table>" : '<p class="mut">Nicio acțiune umană încă.</p>') + "</div>";
+}
+
+PAGES.impact = function () {
+  const L = S.L;
+  let h = '<h1>Impact economic</h1><p class="small"><span class="tag val">validat în simulator</span> rezultate reale ale motorului Python în simulatorul hackathonului · <span class="tag ip">ipoteză</span> valori introduse de voi · <span class="tag dem">demonstrativ</span> calculat din această simulare locală</p>';
+  h += '<div class="card"><h2>Validat în simulator <span class="tag val">validat în simulator</span></h2><ul class="list"><li>40/40 probe pe sămânța implicită (atac oprit înainte de pagubă / normal fără alarmă de atac / senzor pierdut semnalat), plus 80 de rulări pe semințele 7 și 42 fără greșeală.</li><li>Testul de antrenament: 30/30 pe fiecare din cele 4 dispozitive, pe 16 semințe.</li><li>Timp tipic de detecție: ~20 s de la începutul atacului.</li></ul></div>';
+  h += '<div class="card" style="margin-top:.8rem"><h2>Ipoteze (editabile) <span class="tag ip">ipoteză</span></h2><div class="grid">';
+  L.devs.forEach(function (d) { h += '<div><label for="v_' + esc(d.id) + '">Valoarea mărfii – ' + esc(d.nume) + ' (lei)</label><input type="number" min="0" step="100" id="v_' + esc(d.id) + '" data-val="' + esc(d.id) + '" value="' + valoareExpusa(d) + '"></div>'; });
+  h += '<div><label for="pachet">Prețul pachetului / an / locație (lei; Starter: 99 lei × 5 dispozitive × 12 luni, ipoteză)</label><input type="number" min="0" id="pachet" value="' + S.pachet + '"></div>';
+  h += '<div><label for="costMin">Cost întrerupere (lei / minut de regim degradat)</label><input type="number" min="0" id="costMin" value="' + S.costMin + '"></div></div></div>';
+  h += '<div id="impactLive"></div>';
+  return h;
+};
+function impactLive() {
+  const L = S.L;
+  const atacuri = L.incidente.filter(function (x) { return x.tip === "atac"; });
+  const potential = atacuri.reduce(function (a, x) { return a + valoareExpusa(devDe(x)); }, 0);
+  const prev = evitat();
+  let downtime = 0; // minute de regim degradat = minute cu controlerul de rezervă activ (serviciul continuă)
+  atacuri.forEach(function (x) { const fin = x.tInchis || L.t; downtime += (fin - x.t) / 60; });
+  const costInt = downtime * S.costMin;
+  const roi = S.pachet > 0 ? (prev - costInt) / S.pachet : 0;
+  return '<div class="card" style="margin-top:.8rem"><h2>Rezultate <span class="tag dem">demonstrativ</span></h2><div class="grid">' + [
+    [lei(potential), "pierdere potențială (marfa expusă în atacuri)"], [lei(prev), "pierdere evitată estimată"], [fmt(downtime, 0) + " min", "regim degradat (serviciul a continuat)"],
+    [lei(costInt), "cost de întrerupere estimat"], [fmt(roi, 1) + "×", "ROI față de prețul pachetului"]].map(function (k) { return '<div class="card kpi"><div class="v">' + k[0] + '</div><div class="l">' + k[1] + "</div></div>"; }).join("") + "</div>" +
+    '<p class="small mut">Formule: pierdere evitată = Σ valoarea mărfii pentru atacurile oprite înainte ca sonda mărfii să depășească limita; cost întrerupere = minute regim degradat × cost/minut; ROI = (pierdere evitată − cost întrerupere) / prețul pachetului. Toate valorile monetare sunt ipoteze.</p></div>';
+}
+
+PAGES.rapoarte = function () {
+  const inc = incCurent();
+  let h = '<h1>Rapoarte</h1>';
+  if (!inc) return h + '<div class="card">Niciun incident de raportat.</div>';
+  h += '<div class="tabs">' + S.L.incidente.map(function (x) { return '<button class="btn sm ' + (x.id === inc.id ? "on" : "") + '" data-act="inc" data-id="' + x.id + '">' + x.id + "</button>"; }).join("") + "</div>";
+  h += '<div class="row"><button class="btn pri" data-act="copiaza">' + ic("copy") + 'Copiază raportul</button><span id="copyMsg" class="small mut" role="status"></span></div>';
+  h += "<pre id=\"raport\">" + esc(raportMd(inc)) + "</pre>";
+  return h;
+};
+function raportMd(inc) {
+  const d = devDe(inc), tpl = TEMPLATES[d.cat], L = S.L;
+  const linii = [];
+  linii.push("# Raport incident " + inc.id + " – " + TIP_INC[inc.tip]);
+  linii.push("*Date demonstrative generate local (TRUST NO DEVICE); intervenții simulate.*", "");
+  linii.push("- Dispozitiv: " + d.nume + " (" + tpl.eticheta + "), " + d.loc);
+  linii.push("- Detectat: " + inc.ora + " (ora simulată)" + (inc.atacStart !== null && inc.tip === "atac" ? ", la " + (inc.t - inc.atacStart) + " s după începutul atacului" : ""));
+  linii.push("- Severitate: " + SEV[inc.tip] + " · Stare: " + inc.status, "");
+  linii.push("## Rezumat", rezumatSimplu(inc), "");
+  linii.push("## Date raportate de dispozitiv vs măsurători independente");
+  linii.push("| Moment | Raportat | Măsurat (martor) | " + tpl.marfaNume + " |", "|---|---|---|---|");
+  linii.push("| la detecție | " + fmt(inc.raportatLaDetectie) + " | " + fmt(inc.masuratLaDetectie) + " | " + fmt(inc.marfaLaDetectie) + " |");
+  linii.push("| acum (" + L.ora + ") | " + fmt(d.data[tpl.raportat]) + " | " + fmt(d.data[tpl.masurat]) + " | " + fmt(d.data[tpl.marfa]) + " |");
+  linii.push("| maxim marfă în incident | | | " + fmt(inc.marfaMax) + " |", "");
+  linii.push("## Dovezi"); dovezi(inc).forEach(function (x) { linii.push("- " + x); }); linii.push("");
+  linii.push("## Acțiuni automate"); (inc.actiuni.length ? inc.actiuni : [{ ora: "–", a: "niciuna" }]).forEach(function (a) { linii.push("- " + a.ora + " " + descAct(a.a)); }); linii.push("");
+  linii.push("## Cronologie"); inc.timeline.forEach(function (x) { linii.push("- " + x.ora + " " + x.text); }); linii.push("");
+  linii.push("## Aprobări umane"); const aud = S.audit; (aud.length ? aud : [{ ora: "–", user: "–", actiune: "niciuna", detalii: "" }]).forEach(function (a) { linii.push("- " + a.ora + " · " + a.user + " · " + a.actiune + (a.detalii ? " (" + a.detalii + ")" : "")); }); linii.push("");
+  const f = (d.cfg.marfa || [])[0];
+  linii.push("## Rezultat", inc.tip === "atac" ? (f && inc.marfaMax <= f.maxim ? "Marfa a rămas sub limita de " + fmt(f.maxim) + " pe toată durata incidentului." : "Marfa a depășit limita – verificați lotul.") : inc.status);
+  return linii.join("\n");
+}
+
+const INTREBARI = ["De ce am primit alerta?", "Defect sau atac?", "Ce risc are marfa?", "Ce a făcut sistemul?", "Ce fac acum?", "Pot aproba revenirea?", "Ce dovezi trimit tehnicianului?"];
+PAGES.asistent = function () {
+  const inc = incCurent();
+  let h = '<h1>Asistent incidente</h1><p class="small"><span class="tag dem">asistent demonstrativ bazat pe reguli, fără model AI</span> Răspunde doar din dovezile incidentului curent.</p>';
+  if (!inc) return h + '<div class="card">Niciun incident: nu am din ce răspunde.</div>';
+  h += '<div class="card"><p>Incident: <b>' + inc.id + "</b> · " + esc(devDe(inc).nume) + " · " + TIP_INC[inc.tip] + '</p><div class="row">' +
+    INTREBARI.map(function (q, i) { return '<button class="chip ' + (S.intrebare === i ? "on" : "") + '" data-act="q" data-id="' + i + '">' + esc(q) + "</button>"; }).join("") + "</div>";
+  if (S.intrebare !== null) h += '<div class="ans" aria-live="polite"><b>' + esc(INTREBARI[S.intrebare]) + "</b><br>" + raspuns(inc, S.intrebare) + "</div>";
+  return h + "</div>";
+}
+function raspuns(inc, q) {
+  const d = devDe(inc), tpl = TEMPLATES[d.cat], dv = dovezi(inc), f = (d.cfg.marfa || [])[0];
+  const lista = function (a) { return a.length ? "<ul class=\"list\">" + a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>Nu am informații despre asta în dovezile incidentului.</p>"; };
+  if (q === 0) return esc(rezumatSimplu(inc)) + lista(dv.slice(0, 4));
+  if (q === 1) {
+    if (inc.tip === "atac") return "Indicii de <b>atac</b>: dispozitivul raportează altceva decât măsoară martorii noștri independenți. Un defect obișnuit nu falsifică raportarea." + lista(inc.mesaje.map(function (m) { return m.text; }));
+    if (inc.tip === "senzor_pierdut") return "<b>Defect</b>: senzorul nostru nu mai transmite. Nu avem nicio dovadă de atac.";
+    if (inc.tip === "defect") return "<b>Defect / risc</b>: marfa se apropie de limită, dar dispozitivul nu se contrazice cu martorii. Nu avem dovezi de atac.";
+    return "Niciuna: este o activitate normală din calendar.";
+  }
+  if (q === 2) {
+    if (!f) return "Nu am o sondă de marfă pe acest dispozitiv, deci nu pot spune.";
+    const p = prognoza(d);
+    return tpl.marfaNume + " acum: <b>" + fmt(d.data[tpl.marfa]) + "°C</b> (limită " + fmt(f.minim) + "…" + fmt(f.maxim) + "°C), maxim în incident " + fmt(inc.marfaMax) + "°C. Prognoză (estimare): " + esc(p.text) + ". Valoare expusă (ipoteză): " + lei(valoareExpusa(d)) + ".";
+  }
+  if (q === 3) return inc.actiuni.length ? "Sistemul a făcut (simulat):" + lista(inc.actiuni.map(function (a) { return a.ora + " – " + descAct(a.a); })) + esc(tpl.serviciu) : "Sistemul doar a avertizat; nu a luat nicio acțiune automată.";
+  if (q === 4) return lista(recomandari(inc));
+  if (q === 5) { const c = conditii(inc); const lipsa = c.filter(function (x) { return !x[1]; }).map(function (x) { return x[0].replace(/<[^>]+>/g, ""); }); return inc.inchis ? "Incidentul e deja închis." : lipsa.length ? "Încă nu. Lipsesc:" + lista(lipsa) : "Da: toate condițiile sunt îndeplinite. Apăsați „Aprobă revenirea” în pagina Aprobare."; }
+  if (q === 6) return "Trimiteți raportul (pagina Rapoarte → Copiază raportul). Dovezile principale:" + lista(dv.concat(["Raportat la detecție: " + fmt(inc.raportatLaDetectie) + ", măsurat: " + fmt(inc.masuratLaDetectie)]));
+  return "Nu știu.";
+}
+
+PAGES.scenarii = function () {
+  let h = '<h1>Scenarii demonstrative</h1><p class="demo">Generator local cu sămânță fixă (pași de 10 s); fizica e aproximativă, după fișele tehnice. Nu există conexiune la simulatorul hackathonului.</p><div class="grid2">';
+  Object.keys(SCENARII).forEach(function (k) {
+    const s = SCENARII[k];
+    h += '<div class="card"><h2>' + esc(s.titlu) + '</h2><p class="small">' + esc(s.text) + '</p><button class="btn ' + (S.scId === k ? "on" : "pri") + '" data-act="scen" data-id="' + k + '">' + (S.scId === k ? "Repornește" : "Încarcă") + "</button></div>";
+  });
+  h += '</div><div class="card" style="margin-top:.8rem"><h2>Despre</h2><p class="small">TRUST NO DEVICE – „Don\'t trust the device. Trust the evidence.” Aplicație demonstrativă: date generate local, intervenții simulate, motorul MARTORUL portat din Python (verificări A–J). ' +
+    "Instalarea ca aplicație offline necesită găzduire obișnuită (aici nu există service worker). Cazuri reale de referință: CERT-FR CERTFR-2026-ALE-012 (controlere frigorifice compromise), BADBOX 2.0.</p>" +
+    '<p><a class="btn" href="index.html">' + ic("home") + "Înapoi la prezentare</a></p></div>";
+  return h;
+};
+
+// ---------- Randare ----------
+function ruta() { const r = (location.hash || "#dashboard").slice(1); return PAGES[r] ? r : "dashboard"; }
+function renderNav() {
+  const r = ruta();
+  const link = function (x) { return '<a href="#' + x[0] + '" class="' + (r === x[0] ? "act" : "") + '"' + (r === x[0] ? ' aria-current="page"' : "") + ">" + ic(x[0]) + "<span>" + x[1] + "</span></a>"; };
+  $("#side").innerHTML = '<div style="padding:.4rem .7rem 1rem"><div style="font-family:Space Grotesk;font-weight:700;color:var(--cy)">TRUST NO DEVICE</div><div class="small mut">Trust the evidence.</div></div>' + NAV.map(link).join("") + '<a href="index.html">' + ic("home") + "<span>Prezentare</span></a>";
+  $("#bottom").innerHTML = NAV.map(link).join("");
+}
+function renderTop() {
+  const L = S.L;
+  $("#top").innerHTML = '<span class="clock" aria-label="Ora simulată">' + L.ora + "</span>" +
+    '<button class="btn sm" data-act="play" aria-label="' + (S.play ? "Pauză" : "Pornește") + '">' + ic(S.play ? "pause" : "play") + (S.play ? "Pauză" : "Play") + "</button>" +
+    [1, 10, 60].map(function (v) { return '<button class="btn sm ' + (S.viteza === v ? "on" : "") + '" data-act="viteza" data-id="' + v + '" aria-pressed="' + (S.viteza === v) + '">x' + v + "</button>"; }).join("") +
+    '<button class="btn sm" data-act="reset" aria-label="Resetează scenariul">' + ic("reset") + "</button>" +
+    '<button class="btn sm pri" data-act="prezentare">Mod prezentare</button>' +
+    '<label class="small" style="margin:0"><span class="mut">Rol </span><select id="rol" style="width:auto;display:inline-block"><option' + (S.rol === "Operator" ? " selected" : "") + ">Operator</option><option" + (S.rol === "Administrator" ? " selected" : "") + ">Administrator</option></select></label>" +
+    '<span class="scn">' + esc(L.sc.titlu) + " · date demonstrative</span>";
+}
+function renderToast() {
+  const t = S.toast;
+  if (!t) { $("#toast").innerHTML = ""; return; }
+  const inc = S.L.incidente.find(function (x) { return x.id === t.inc; });
+  if (!inc) { $("#toast").innerHTML = ""; return; }
+  const d = devDe(inc);
+  const col = t.normal ? "var(--ok)" : "var(--crit)";
+  $("#toast").innerHTML = '<div class="toast" role="alert" style="border-color:' + col + '"><div class="row">' + ic("bell") + "<b>" + (t.normal ? "Info: activitate normală" : "Notificare: " + TIP_INC[inc.tip]) + '</b></div><p style="margin:.3rem 0">' + esc(t.normal ? (inc.mesaje[0] || {}).text : rezumatSimplu(inc)) + "</p>" +
+    '<div class="row"><button class="btn pri sm" data-act="deschideInc" data-id="' + inc.id + '">Deschide incidentul</button><button class="btn sm" data-act="inchideToast">Închide</button></div></div>';
+}
+function render(full) {
+  const r = ruta();
+  renderTop(); renderToast(); renderGhid();
+  // paginile cu formulare nu se redesenează în timpul simulării (ca să nu pierdem ce scrie utilizatorul)
+  if (!full && (r === "dispozitive" || r === "impact")) {
+    if (r === "impact") $("#impactLive").innerHTML = impactLive();
+    return;
+  }
+  const html = PAGES[r]();
+  if (full || html !== S.lastHtml) {
+    $("#view").innerHTML = html; S.lastHtml = html;
+    if (r === "impact") $("#impactLive").innerHTML = impactLive();
+    if (r === "dispozitive" && S.editId !== null) $("#formDev").innerHTML = formDispozitiv(S.editId);
+  }
+  if (full) renderNav();
+}
+window.addEventListener("hashchange", function () { render(true); const v = $("#view"); if (v) v.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+
+// ---------- Acțiuni (delegare de evenimente) ----------
+document.addEventListener("click", function (ev) {
+  const sel = ev.target.closest("[data-sel]");
+  if (sel) S.sel = sel.getAttribute("data-sel");
+  const b = ev.target.closest("[data-act]");
+  if (!b) return;
+  const act = b.getAttribute("data-act"), id = b.getAttribute("data-id");
+  const inc = incCurent();
+  switch (act) {
+    case "play": S.play = !S.play; break;
+    case "viteza": S.viteza = +id; break;
+    case "reset": S.play = false; porneste(S.scId); return;
+    case "scen": S.play = false; S.ghid = null; porneste(id); location.hash = "#twin"; return;
+    case "prezentare": startPrezentare(); return;
+    case "sel": S.sel = id; break;
+    case "inc": S.selInc = id; S.intrebare = null; break;
+    case "q": S.intrebare = +id; break;
+    case "deschideInc": S.selInc = id; S.toast = null; location.hash = "#incidente"; render(true); return;
+    case "inchideToast": S.toast = null; break;
+    case "tehnician": if (inc) { inc.tehnicianSolicitat = true; inc.status = inc.inchis ? inc.status : "deschis – tehnician solicitat"; S.selInc = inc.id; auditeaza("Solicită tehnician", devDe(inc).nume); } break;
+    case "verificat": if (inc) { const d = devDe(inc); d.tehnician = true; if (d.atac) d.atac.fixed = true; S.selInc = inc.id; auditeaza("Confirmă verificarea tehnică", "tehnicianul a reparat/reconfigurat " + d.nume + " (simulat)"); } break;
+    case "mentine": if (inc) { inc.status = "deschis – protecție menținută"; S.selInc = inc.id; auditeaza("Menține protecția", devDe(inc).nume); } break;
+    case "aproba":
+      if (inc && S.rol === "Administrator" && conditii(inc).every(function (x) { return x[1]; })) {
+        const d = devDe(inc); d.evenimente.push({ tip: "confirmare_om" }); // motorul anulează protecțiile la pasul următor
+        S.selInc = inc.id; auditeaza("Aprobă revenirea", "confirmare_om trimis motorului");
+        pasLume(S.L); // pasul în care motorul execută revenirea
+        inc.inchis = true; inc.tInchis = S.L.t; inc.status = "închis – revenire aprobată de om"; noteaza(S.L, inc, "Protecții anulate de motor după confirmarea omului");
+        d.tehnician = false;
+      }
+      break;
+    case "edit": S.editId = id || ""; $("#formDev").innerHTML = formDispozitiv(id); $("#istDev").innerHTML = ""; const fc = $("#fCat"); if (fc) fc.addEventListener("change", function () { $("#formDev").innerHTML = formHtml(null, fc.value); rebindCat(); }); $("#fNume").focus(); return;
+    case "anuleaza": S.editId = null; $("#formDev").innerHTML = ""; return;
+    case "salveaza": salveazaDispozitiv(id); return;
+    case "istoric": $("#istDev").innerHTML = istoricHtml(id); $("#formDev").innerHTML = ""; return;
+    case "copiaza": copiaza(raportMd(inc)); return;
+    case "ghidNext": ghidPas(1); return;
+    case "ghidPrev": ghidPas(-1); return;
+    case "ghidStop": S.ghid = null; break;
+  }
+  render(false);
+});
+function rebindCat() { const fc = $("#fCat"); if (fc) fc.addEventListener("change", function () { $("#formDev").innerHTML = formHtml(null, fc.value); rebindCat(); }); }
+document.addEventListener("change", function (ev) {
+  const t = ev.target;
+  if (t.id === "rol") { S.rol = t.value; auditeaza("Schimbare rol", t.value); render(true); }
+  if (t.hasAttribute && t.hasAttribute("data-val")) { const d = gaseste(S.L, t.getAttribute("data-val")); d.valoare = Math.max(0, +t.value || 0); S.valori[d.id] = d.valoare; store("tnd_valori", S.valori); $("#impactLive").innerHTML = impactLive(); }
+  if (t.id === "pachet") { S.pachet = Math.max(0, +t.value || 0); store("tnd_pachet", S.pachet); $("#impactLive").innerHTML = impactLive(); }
+  if (t.id === "costMin") { S.costMin = Math.max(0, +t.value || 0); $("#impactLive").innerHTML = impactLive(); }
+});
+function salveazaDispozitiv(id) {
+  const nume = ($("#fNume").value || "").trim() || "Dispozitiv nou", loc = ($("#fLoc").value || "").trim() || "nespecificat";
+  let d = id ? gaseste(S.L, id) : null;
+  if (!d) {
+    const cat = $("#fCat").value, nid = "dev" + Date.now().toString(36);
+    d = creeazaDispozitiv(nid, cat, nume, loc, 777 + S.extra.length);
+    calendarImplicit(d, S.L.sc); S.L.devs.push(d);
+    S.extra.push({ id: nid, cat: cat, nume: nume, loc: loc });
+  }
+  d.nume = nume; d.loc = loc; d.cfg.nume = nume;
+  const f = (d.cfg.marfa || [])[0];
+  if (f && $("#fMin")) { f.minim = +$("#fMin").value; f.maxim = +$("#fMax").value; }
+  const acts = Array.prototype.slice.call(document.querySelectorAll(".fAct")).filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+  d.cfg.protectie = acts.filter(function (a) { return a !== "izoleaza_retea" && a !== "sirena_pornita"; });
+  (d.cfg.neprogramat || []).forEach(function (n) { n.actiuni = n.actiuni.filter(function (a) { return acts.includes(a); }); });
+  const e = S.extra.find(function (x) { return x.id === d.id; });
+  if (e) { e.nume = nume; e.loc = loc; e.cfg = d.cfg; }
+  store("tnd_extra", S.extra);
+  S.editId = null; render(true);
+}
+function copiaza(text) {
+  const msg = $("#copyMsg");
+  try {
+    navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = "Copiat în clipboard."; }, function () { if (msg) msg.textContent = "Copierea nu e permisă aici; selectați textul manual."; });
+  } catch (e) { if (msg) msg.textContent = "Copierea nu e permisă aici; selectați textul manual."; }
+}
+
+// ---------- Mod prezentare (flux mobil pentru juriu) ----------
+const GHID = [
+  ["Scenariul Supermarket rulează rapid (x60) până când motorul ridică alarma.", "#twin"],
+  ["Notificarea a sosit pe telefon. Atingem: se deschide incidentul, cu rezumat în limbaj simplu.", "#incidente"],
+  ["Protecția selectivă: doar rezistența și controlerul – vitrina continuă să răcească.", "#twin"],
+  ["Riscul financiar (ipoteză) și prognoza.", "#impact"],
+  ["Solicităm tehnicianul; acesta confirmă verificarea.", "#aprobare"],
+  ["Așteptăm 5 minute de valori stabile, apoi Administratorul aprobă revenirea.", "#aprobare"],
+  ["Raportul final, gata de copiat.", "#rapoarte"]
+];
+function startPrezentare() {
+  S.ghid = { pas: 0, alarma: false };
+  porneste("supermarket");
+  S.viteza = 60; S.play = true; location.hash = "#twin"; render(true);
+}
+function ghidPas(dir) {
+  const g = S.ghid; if (!g) return;
+  g.pas = Math.max(0, Math.min(GHID.length - 1, g.pas + dir));
+  const inc = incCurent();
+  if (dir > 0 && inc) {
+    if (g.pas === 1) { S.toast = null; S.selInc = inc.id; S.play = false; }
+    if (g.pas === 4) { inc.tehnicianSolicitat = true; auditeaza("Solicită tehnician", devDe(inc).nume); const d = devDe(inc); d.tehnician = true; if (d.atac) d.atac.fixed = true; auditeaza("Confirmă verificarea tehnică", "simulat în modul prezentare"); }
+    if (g.pas === 5) { // derulăm până la 5 minute stabile, apoi aprobăm ca Administrator
+      const d = devDe(inc); let n = 0;
+      while (d.stabil < 30 && n < 400) { pasLume(S.L); n++; }
+      S.rol = "Administrator"; auditeaza("Schimbare rol", "Administrator");
+      if (conditii(inc).every(function (x) { return x[1]; })) {
+        d.evenimente.push({ tip: "confirmare_om" }); auditeaza("Aprobă revenirea", "confirmare_om trimis motorului"); pasLume(S.L);
+        inc.inchis = true; inc.tInchis = S.L.t; inc.status = "închis – revenire aprobată de om"; noteaza(S.L, inc, "Protecții anulate de motor după confirmarea omului"); d.tehnician = false;
+      }
+    }
+  }
+  location.hash = GHID[g.pas][1];
+  render(true);
+}
+function renderGhid() {
+  const g = S.ghid;
+  if (!g) { $("#guide").innerHTML = ""; return; }
+  const asteapta = g.pas === 0 && !g.alarma;
+  $("#guide").innerHTML = '<div class="guide" role="region" aria-label="Ghid prezentare"><div class="small c-cy">Mod prezentare · pasul ' + (g.pas + 1) + "/" + GHID.length + "</div><div>" + esc(GHID[g.pas][0]) + (asteapta ? " <b>Se așteaptă alarma…</b>" : "") + "</div>" +
+    '<div class="row" style="margin-top:.4rem"><button class="btn sm" data-act="ghidPrev" ' + (g.pas === 0 ? "disabled" : "") + '>Înapoi</button><button class="btn sm pri" data-act="ghidNext" ' + (asteapta || g.pas === GHID.length - 1 ? "disabled" : "") + '>Următorul</button><button class="btn sm" data-act="ghidStop">Ieși</button></div></div>';
+}
+
+
+// ---------- Avatarul „Martorul”: arată starea și citește alertele cu voce ----------
+// Nu e un model AI: spune doar ce a decis motorul, în cuvinte simple.
+const AV = { cheie: null, vorbit: null, voce: true, mic: false, pasGhid: null };
+function avStare() { // alege starea avatarului din incidentele deschise
+  const deschise = S.L.incidente.filter(function (x) { return !x.inchis && x.tip !== "normal"; });
+  const atac = deschise.find(function (x) { return x.tip === "atac"; });
+  if (atac) { const d = devDe(atac); return { cls: "alerta", cheie: atac.id + "a", titlu: "Atenție: " + d.nume + " minte!", text: rezumatSimplu(atac) }; }
+  if (deschise.length) { const x = deschise[deschise.length - 1], d = devDe(x); return { cls: "grija", cheie: x.id + x.tip, titlu: TIP_INC[x.tip] + ": " + d.nume, text: rezumatSimplu(x) }; }
+  const ult = S.L.incidente.filter(function (x) { return x.tip !== "normal"; }).slice(-1)[0];
+  if (ult && ult.inchis) return { cls: "ok", cheie: ult.id + "z", titlu: "Revenire aprobată de om", text: "Protecțiile au fost anulate după confirmarea omului. Raportul incidentului " + ult.id + " e gata." };
+  return { cls: "", cheie: "calm", titlu: "Martorul veghează", text: "Compar ce spun aparatele cu ce măsoară senzorii noștri. Deocamdată totul se potrivește." };
+}
+function avSpune(text, gata) { // citește textul cu voce în română, dacă browserul poate
+  if (!AV.voce || !("speechSynthesis" in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ro-RO"; u.rate = 1.02;
+    const v = speechSynthesis.getVoices().find(function (x) { return /^ro/i.test(x.lang); });
+    if (v) u.voice = v;
+    u.onstart = function () { AV.vorbeste = true; const e2 = $("#avatar"); if (e2) e2.classList.add("vorbeste"); };
+    u.onend = u.onerror = function () { AV.vorbeste = false; const e2 = $("#avatar"); if (e2) e2.classList.remove("vorbeste"); if (gata) gata(); };
+    speechSynthesis.speak(u);
+  } catch (e) { /* fără voce: avatarul rămâne doar vizual */ }
+}
+// Ana: personaj demonstrativ (utilizator final inventat) care parcurge aplicația în Modul prezentare
+const ANA = [
+  "Bună! Sunt Ana, managera unui supermarket, personaj demonstrativ. Am mai multe vitrine frigorifice. Vă arăt ce se întâmplă când una dintre ele minte.",
+  "Telefonul meu tocmai a primit o alertă. Aplicația îmi spune că vitrina minte: afișajul arată normal, dar sonda din marfă măsoară altceva.",
+  "Deschid incidentul. Văd în cuvinte simple ce spune aparatul și ce au măsurat senzorii noștri.",
+  "Vitrina e deja protejată: s-a oprit doar rezistența și a pornit controlerul de rezervă. Vitrina continuă să răcească și eu n-am apăsat nimic.",
+  "Aici văd cât valorează marfa expusă. Cifrele sunt ipoteze pe care le introduc eu.",
+  "Chem tehnicianul. El verifică vitrina și confirmă reparația.",
+  "După cinci minute de valori stabile, eu, ca administrator, aprob revenirea. Aplicația nu revine singură la un aparat care a mințit.",
+  "La final am raportul cu dovezi, pentru șef sau pentru asigurator. Nu mai trebuie să ghicesc cine minte."
+];
+AV.auto = true; AV.timer = null;
+function anaReplica(g) { if (g.pas === 0) return g.alarma ? ANA[1] : ANA[0]; return ANA[g.pas + 1]; }
+function anaUrmatorul() { // după ce Ana termină de vorbit, trece singură la pasul următor
+  clearTimeout(AV.timer);
+  AV.timer = setTimeout(function () {
+    const g = S.ghid; if (!g || !AV.auto) return;
+    if (g.pas === 0 && !g.alarma) return; // așteptăm alarma reală a motorului
+    if (g.pas < GHID.length - 1) ghidPas(1);
+  }, 1800);
+}
+function anaSpune(text) {
+  AV.tok = (AV.tok || 0) + 1; const al_meu = AV.tok; // doar ultima replică are voie să mute pasul
+  clearTimeout(AV.timer); clearTimeout(AV.rezerva);
+  const gata = function () { if (al_meu === AV.tok) { AV.tok++; anaUrmatorul(); } };
+  if (AV.voce && "speechSynthesis" in window) avSpune(text, gata);
+  // rezervă: dacă vocea lipsește sau nu anunță sfârșitul, trecem mai departe după timpul de citire
+  AV.rezerva = setTimeout(gata, 1500 + text.length * (AV.voce ? 90 : 55));
+}
+function fataAna(vorbeste) {
+  return '<svg width="80" height="80" viewBox="0 0 96 96" aria-hidden="true">' +
+    '<circle cx="48" cy="48" r="44" fill="#13243d"/>' +
+    '<path d="M18 52 C16 22 34 12 48 12 C66 12 80 24 78 52 L72 52 C72 34 62 26 48 26 C34 26 24 34 24 52 Z" fill="#3b2a20"/>' +
+    '<ellipse cx="48" cy="50" rx="22" ry="25" fill="#e8b996"/>' +
+    '<path d="M26 40 C30 26 44 22 56 26 C64 28 70 34 70 42 C60 34 46 32 26 40 Z" fill="#3b2a20"/>' +
+    '<g class="ochi"><circle cx="40" cy="50" r="3" fill="#1d2430"/><circle cx="56" cy="50" r="3" fill="#1d2430"/></g>' +
+    '<path class="gura" d="M40 62 Q48 69 56 62" stroke="#b5524a" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<path d="M22 92 C26 78 36 74 48 74 C60 74 70 78 74 92" fill="#22d3ee"/></svg>';
+}
+function renderAvatar() {
+  const el = $("#avatar"); if (!el) return;
+  const g = S.ghid;
+  const gh = $("#guide"); if (gh) gh.style.display = g ? "none" : ""; // în prezentare, Ana are propriile butoane
+  if (g) { // Modul prezentare: vorbește Ana, utilizatorul final
+    const cheie = "ana" + g.pas + (g.alarma ? "a" : "");
+    const text = anaReplica(g);
+    if (cheie !== AV.cheie) { AV.cheie = cheie; anaSpune(text); }
+    el.className = (g.pas === 0 && g.alarma) || g.pas === 1 ? "alerta" : g.pas === GHID.length - 1 ? "ok" : "";
+    if (AV.mic) el.className += " mic";
+    if (AV.vorbeste) el.className += " vorbeste";
+    const htmlAna = '<div class="bula" role="status"><b style="color:var(--cy)">Ana · managera magazinului</b>' + esc(text) +
+      '<div class="small mut" style="margin-top:.25rem">Personaj demonstrativ · pasul ' + (g.pas + 1) + "/" + GHID.length + "</div>" +
+      '<div class="row"><button class="btn sm" data-act="ghidPrev" ' + (g.pas === 0 ? "disabled" : "") + '>Înapoi</button><button class="btn sm pri" data-act="ghidNext" ' + ((g.pas === 0 && !g.alarma) || g.pas === GHID.length - 1 ? "disabled" : "") + '>Următorul</button><button class="btn sm" data-act="ghidStop">Ieși</button></div>' +
+      '<div class="row"><button class="btn sm" data-act="avVoce">' + (AV.voce ? "Voce: da" : "Voce: nu") + '</button><button class="btn sm" data-act="avAuto">' + (AV.auto ? "Auto: da" : "Auto: nu") + '</button><button class="btn sm" data-act="avRepeta">Repetă</button></div></div>' +
+      '<button class="fata" data-act="avMic" aria-label="Ana, utilizator demonstrativ">' + fataAna() + "</button>";
+    if (htmlAna !== AV.html) { el.innerHTML = htmlAna; AV.html = htmlAna; }
+    return;
+  }
+  clearTimeout(AV.timer);
+  if (AV.cheie && AV.cheie.indexOf("ana") === 0) AV.cheie = null;
+  const st = avStare();
+  if (st.cheie !== AV.cheie) { AV.cheie = st.cheie; if (st.cheie !== "calm") avSpune(st.titlu + ". " + st.text); }
+  el.className = st.cls + (AV.mic ? " mic" : "") + (AV.vorbeste ? " vorbeste" : "");
+  const culoare = st.cls === "alerta" ? "#ef4444" : st.cls === "grija" ? "#f59e0b" : st.cls === "ok" ? "#22c55e" : "#22d3ee";
+  const gura = st.cls === "alerta" ? '<ellipse class="gura" cx="48" cy="66" rx="9" ry="6" fill="' + culoare + '"/>' :
+    st.cls === "grija" ? '<rect class="gura" x="38" y="64" width="20" height="4" rx="2" fill="' + culoare + '"/>' :
+    '<path class="gura" d="M36 62 Q48 72 60 62" stroke="' + culoare + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  const htmlM = '<div class="bula" role="status"><b style="color:' + culoare + '">' + esc(st.titlu) + "</b>" + esc(st.text) +
+    '<div class="row"><button class="btn sm" data-act="avVoce">' + (AV.voce ? "Voce: pornită" : "Voce: oprită") + '</button><button class="btn sm" data-act="avRepeta">Repetă</button></div></div>' +
+    '<button class="fata" data-act="avMic" aria-label="Martorul – ' + esc(st.titlu) + '"><svg width="80" height="80" viewBox="0 0 96 96" aria-hidden="true">' +
+    '<path d="M48 8 L82 20 V46 C82 68 66 82 48 88 C30 82 14 68 14 46 V20 Z" fill="#13243d" stroke="' + culoare + '" stroke-width="3"/>' +
+    '<g class="ochi"><ellipse cx="36" cy="42" rx="7" ry="' + (st.cls === "alerta" ? 9 : 7) + '" fill="' + culoare + '"/><ellipse cx="60" cy="42" rx="7" ry="' + (st.cls === "alerta" ? 9 : 7) + '" fill="' + culoare + '"/></g>' +
+    gura + "</svg></button>";
+  if (htmlM !== AV.html) { el.innerHTML = htmlM; AV.html = htmlM; }
+}
+document.addEventListener("click", function (ev) {
+  const b = ev.target.closest("[data-act]"); if (!b) return;
+  const a = b.getAttribute("data-act");
+  if (a === "avVoce") { AV.voce = !AV.voce; if (!AV.voce && "speechSynthesis" in window) speechSynthesis.cancel(); renderAvatar(); if (S.ghid && !AV.voce && AV.auto) anaUrmatorul(); }
+  if (a === "avRepeta") { if (S.ghid) anaSpune(anaReplica(S.ghid)); else { const st = avStare(); avSpune(st.titlu + ". " + st.text); } }
+  if (a === "avAuto") { AV.auto = !AV.auto; if (AV.auto) anaUrmatorul(); else clearTimeout(AV.timer); renderAvatar(); }
+  if (a === "avMic") { AV.mic = !AV.mic; renderAvatar(); }
+});
+const _renderVechi = render;
+render = function (full) { _renderVechi(full); renderAvatar(); };
+
+// ---------- Pornire ----------
+if (!location.hash) history.replaceState(null, "", "#dashboard");
+porneste("supermarket");
+</script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRUST NO DEVICE</title>
+<meta name="claude:search" content="Pagina de prezentare comercială a produsului TRUST NO DEVICE, prototip de hackathon (FET WATCHDOG 2026, echipa SmartConnect). Produsul verifică echipamentele IoT din lanțul de frig (vitrine, camioane frigorifice, frigidere de vaccinuri, incubatoare) cu senzori independenți și un motor local care prinde dispozitivele care raportează date false. Pagina explică problema, soluția, validarea din simulator și trei pachete cu prețuri ipotetice, cu un formular demonstrativ de cerere de ofertă.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--bg2:#0b1220;--surf:#111a2e;--line:#1e2a44;--text:#e6edf7;--muted:#9aa8bf;--cyan:#22d3ee;--blue:#3b82f6;--green:#22c55e;--orange:#f59e0b;--red:#ef4444}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,4.6vw,2.6rem);letter-spacing:-.01em}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.band{background:var(--bg2)}
+.lead{font-size:1.12rem;color:var(--muted);max-width:640px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(7,11,20,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;gap:10px;align-items:center;font-family:"Space Grotesk";font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--text)}
+.nav-links{display:none;gap:22px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.92rem}
+.nav-links a:hover{color:var(--text)}
+@media(min-width:860px){.nav-links{display:flex}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font:600 1rem Inter,sans-serif;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--cyan);color:#04121a}
+.btn-primary:hover{background:#5ee3f5}
+.btn-ghost{background:transparent;color:var(--text);border-color:#2b3a5c}
+.btn-ghost:hover{background:var(--surf)}
+.btn-sm{padding:8px 14px;font-size:.9rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+/* hero */
+.hero{padding:56px 0 72px;border:0;background:radial-gradient(900px 500px at 80% 10%,rgba(59,130,246,.16),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(34,211,238,.08),transparent 60%)}
+.hero-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr 1fr}}
+.slogan{font-family:"Space Grotesk";font-size:clamp(1.2rem,3.4vw,1.6rem);color:var(--cyan);margin-bottom:.8em}
+.twin{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.twin svg{display:block;width:100%;height:auto}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}.btn{transition:none}}
+/* grids & cards */
+.grid{display:grid;gap:18px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.g5{grid-template-columns:repeat(5,1fr)}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card p:last-child{margin-bottom:0}
+.ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(34,211,238,.1);color:var(--cyan);margin-bottom:14px}
+.ico svg{width:22px;height:22px}
+.tag{display:inline-block;font-size:.78rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.red{color:var(--red);border-color:rgba(239,68,68,.4)}
+.tag.green{color:var(--green);border-color:rgba(34,197,94,.4)}
+.tag.orange{color:var(--orange);border-color:rgba(245,158,11,.4)}
+/* steps */
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+@media(min-width:960px){.steps{grid-template-columns:repeat(6,1fr)}}
+.steps li{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+.steps .n{font-family:"Space Grotesk";color:var(--cyan);font-weight:700}
+.steps b{display:block;margin:4px 0}
+.steps span{color:var(--muted);font-size:.9rem}
+.steps li.core{border-color:rgba(34,211,238,.55);background:linear-gradient(180deg,rgba(34,211,238,.08),var(--surf))}
+/* compare */
+.cmp{display:grid;gap:10px;margin-top:24px}
+.row{display:grid;gap:8px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+@media(min-width:760px){.row{grid-template-columns:220px 1fr 1.3fr;align-items:center}}
+.row .who{font-weight:600}
+.bar{height:8px;border-radius:99px;background:#1a2640;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.row.us{border-color:rgba(34,211,238,.6)}
+/* validation */
+.stats{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:720px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:22px}
+.stat .v{font-family:"Space Grotesk";font-size:2.6rem;font-weight:700;color:var(--green);line-height:1}
+.stat .l{margin-top:8px;color:var(--muted)}
+.note{border-left:3px solid var(--orange);background:rgba(245,158,11,.06);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:22px;color:#e9d7b5}
+/* pricing */
+.price{display:flex;flex-direction:column}
+.price .amt{font-family:"Space Grotesk";font-size:2rem;font-weight:700;margin:8px 0 2px}
+.price ul{list-style:none;padding:0;margin:16px 0 20px;flex:1}
+.price li{padding:6px 0 6px 26px;position:relative;color:#cdd7e6;font-size:.95rem}
+.price li svg{position:absolute;left:0;top:10px;width:16px;height:16px;color:var(--green)}
+.price.hl{border-color:rgba(34,211,238,.6);box-shadow:0 0 0 1px rgba(34,211,238,.25)}
+.hyp{font-size:.78rem;color:var(--orange)}
+/* form */
+form{display:grid;gap:14px}
+@media(min-width:720px){.fg2{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid #26344f;border-radius:10px;color:var(--text);padding:12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
+.err{color:var(--red);font-size:.85rem;min-height:1em}
+.ok{display:none;border:1px solid rgba(34,197,94,.5);background:rgba(34,197,94,.08);border-radius:12px;padding:16px}
+.ok.show{display:block}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.demo-flag{font-size:.78rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#sus" aria-label="TRUST NO DEVICE, început de pagină">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>
+      TRUST NO DEVICE
+    </a>
+    <nav class="nav-links" aria-label="Secțiuni">
+      <a href="#problema">Problema</a><a href="#cum">Cum funcționează</a><a href="#validare">Validare</a><a href="#pachete">Pachete</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="app.html#dashboard">Încearcă demonstrația</a>
+  </div>
+</header>
+
+<main id="sus">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>TRUST NO DEVICE</h1>
+      <p class="slogan">Don't trust the device. Trust the evidence.</p>
+      <p class="lead">Un echipament frigorific compromis poate afișa 4°C în timp ce marfa se încălzește. Nu ascultăm ce spune aparatul: verificăm ce se întâmplă de fapt, cu senzori independenți și un motor de verificare care rulează local, la client.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="app.html#dashboard">Încearcă demonstrația
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#oferta">Solicită o ofertă</a>
+      </div>
+    </div>
+    <div class="twin" role="img" aria-label="Comparație: vitrina frigorifică raportează 4,0 grade, martorul independent măsoară 9,6 grade. Verdict: dispozitivul minte.">
+      <svg viewBox="0 0 480 360" aria-hidden="true">
+        <text x="20" y="28" fill="#9aa8bf" font-family="Inter" font-size="13">Vitrina frigorifică · raion lactate</text>
+        <!-- reported -->
+        <rect x="20" y="44" width="210" height="180" rx="14" fill="#0b1220" stroke="#1e2a44"/>
+        <text x="38" y="72" fill="#9aa8bf" font-family="Inter" font-size="12">Ce spune aparatul</text>
+        <rect x="38" y="86" width="174" height="74" rx="8" fill="#050810" stroke="#22314f"/>
+        <text x="125" y="138" fill="#22c55e" font-family="Space Grotesk" font-size="40" font-weight="700" text-anchor="middle">4,0°C</text>
+        <circle cx="46" cy="186" r="5" fill="#22c55e"/>
+        <text x="58" y="190" fill="#cdd7e6" font-family="Inter" font-size="12">Răcire normală</text>
+        <circle cx="46" cy="206" r="5" fill="#22c55e"/>
+        <text x="58" y="210" fill="#cdd7e6" font-family="Inter" font-size="12">Dezghețare: oprită</text>
+        <!-- measured -->
+        <rect x="250" y="44" width="210" height="180" rx="14" fill="#0b1220" stroke="#ef4444" stroke-opacity=".6"/>
+        <text x="268" y="72" fill="#9aa8bf" font-family="Inter" font-size="12">Ce măsoară martorul</text>
+        <rect x="268" y="86" width="174" height="74" rx="8" fill="#1a0b0d" stroke="#5a1d22"/>
+        <text x="355" y="138" fill="#ef4444" font-family="Space Grotesk" font-size="40" font-weight="700" text-anchor="middle">9,6°C</text>
+        <polyline points="272,212 300,208 326,200 352,192 378,182 404,170 436,156" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="268" y="190" fill="#f59e0b" font-family="Inter" font-size="12">Rezistență: 6,5 A</text>
+        <!-- link -->
+        <path d="M230 134h20" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 4"/>
+        <!-- verdict -->
+        <rect x="20" y="244" width="440" height="96" rx="14" fill="#1f0c10" stroke="#ef4444"/>
+        <circle class="pulse" cx="52" cy="292" r="12" fill="#ef4444"/>
+        <path d="M52 285v8M52 298v.5" stroke="#1f0c10" stroke-width="3" stroke-linecap="round"/>
+        <text x="78" y="285" fill="#ef4444" font-family="Space Grotesk" font-size="24" font-weight="700">Dispozitivul minte</text>
+        <text x="78" y="310" fill="#e6edf7" font-family="Inter" font-size="13">Diferență 5,6°C, confirmată 30 s. Am trecut pe</text>
+        <text x="78" y="328" fill="#e6edf7" font-family="Inter" font-size="13">controlerul de rezervă. Aprobarea revenirii: omul.</text>
+      </svg>
+      <p class="demo-flag" style="margin:10px 4px 0">Scenariu demonstrativ, construit după atacul „dezghețare ascunsă” din simulatorul hackathonului.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema" class="band">
+  <div class="wrap">
+    <h2>Echipamentul care trebuie să păzească marfa poate fi cel care minte</h2>
+    <p class="lead">Monitorizarea clasică citește datele chiar de la controlerul echipamentului. Dacă acel controler e compromis, ecranul, aplicația și raportul spun toate aceeași minciună.</p>
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card">
+        <span class="tag red">Caz real · Franța, octombrie 2026</span>
+        <h3 style="margin-top:12px">Controlere frigorifice compromise</h3>
+        <p class="muted">Alerta CERT-FR <b>CERTFR-2026-ALE-012</b> a semnalat controlere frigorifice compromise în 11–12 octombrie 2026. Potrivit agenției AP (9 noiembrie 2026), au fost afectate aproximativ 700 de locații; alte surse indică 350.</p>
+      </div>
+      <div class="card">
+        <span class="tag orange">Caz real · BADBOX 2.0</span>
+        <h3 style="margin-top:12px">Dispozitive compromise înainte de a ajunge la client</h3>
+        <p class="muted">Operațiunea BADBOX 2.0 a arătat că echipamente conectate obișnuite, precum TV box-urile, pot ajunge la utilizator deja compromise. Un aparat nu e de încredere doar pentru că e nou sau „certificat de fabricant”.</p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:22px">Pentru un magazin, o farmacie sau o firmă de transport, consecința nu e o problemă IT: e marfă stricată, un lot pierdut, o livrare refuzată și, de cele mai multe ori, nicio dovadă clară despre ce s-a întâmplat.</p>
+  </div>
+</section>
+
+<!-- SOLUTIA -->
+<section id="solutie">
+  <div class="wrap">
+    <h2>Un martor independent lângă fiecare echipament</h2>
+    <p class="lead">TRUST NO DEVICE pune lângă echipament senzori proprii, ieftini și separați de controlerul lui. Un gateway local compară fiecare afirmație a aparatului cu o dovadă fizică și acționează imediat când nu se potrivesc.</p>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div>
+        <h3>Confruntă, nu citește</h3>
+        <p class="muted">Temperatura raportată față de sonda noastră, „compresor pornit” față de curentul măsurat, „ușă închisă” față de contactul nostru, firmware-ul față de calendarul de mentenanță.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg></div>
+        <h3>Protejează automat</h3>
+        <p class="muted">Trece răcirea pe un controler de rezervă, izolează aparatul de rețea, blochează serverele necunoscute sau pornește sirena, după caz. Fiecare acțiune e explicată în raport.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <h3>Omul decide revenirea</h3>
+        <p class="muted">Aparatul revine la funcționarea normală doar după confirmarea unei persoane. Sistemul anulează exact protecțiile pe care le-a luat, nimic în plus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUM FUNCTIONEAZA -->
+<section id="cum" class="band">
+  <div class="wrap">
+    <h2>Cum funcționează</h2>
+    <p class="lead">Decizia se ia local, pe gateway. Dacă internetul cade, protecția continuă.</p>
+    <ol class="steps">
+      <li><span class="n">01</span><b>Echipament IoT</b><span>Vitrina, camionul, frigiderul sau incubatorul, cu controlerul lui. Îl tratăm ca pe un martor care poate minți.</span></li>
+      <li><span class="n">02</span><b>Senzori independenți</b><span>Sonde de temperatură în marfă, cleme de curent, contacte de ușă, unghiul tăvii. Ai noștri, nu ai aparatului.</span></li>
+      <li class="core"><span class="n">03</span><b>Gateway de securitate</b><span>Motorul rulează local, la fiecare 10 s. Funcționează și fără internet.</span></li>
+      <li><span class="n">04</span><b>Motor comun</b><span>Același cod pe toate echipamentele. Doar configurația diferă: ce senzor verifică ce afirmație.</span></li>
+      <li><span class="n">05</span><b>Backend</b><span>Istoric, incidente, rapoarte pentru toate locațiile, când există conexiune.</span></li>
+      <li><span class="n">06</span><b>Aplicație web/mobilă</b><span>Alerte pe telefon, dovezi pentru fiecare incident, aprobarea revenirii.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- BENEFICII -->
+<section id="beneficii">
+  <div class="wrap">
+    <h2>Ce câștigă afacerea</h2>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18l-2 13H5z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></div><h3>Mai puțină marfă aruncată</h3><p class="muted">Atacul e prins cât marfa e încă în limite. Răcirea trece pe controlerul de rezervă înainte ca produsele să se strice.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Continuitate</h3><p class="muted">Echipamentul nu se oprește la prima suspiciune. Riscul fără dovadă de atac primește doar un avertisment de „defect”, ca vitrina să nu fie scoasă din funcțiune degeaba.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Revenire controlată</h3><p class="muted">Nimic nu revine automat la un aparat compromis. O persoană confirmă reparația, iar sistemul anulează pas cu pas protecțiile.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Dovezi pentru investigații și asigurători</h3><p class="muted">Fiecare incident are raport: ce a spus aparatul, ce am măsurat noi, când, ce am făcut și cine a aprobat revenirea. Verdict clar: „pot fi crezute datele? DA / NU”.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRII -->
+<section id="industrii" class="band">
+  <div class="wrap">
+    <h2>Unde se aplică</h2>
+    <p class="lead">Am construit și testat configurații pentru patru tipuri de echipamente. Motorul e același; se schimbă doar fișierul de configurație.</p>
+    <div class="grid g5" style="margin-top:24px">
+      <div class="card"><h3>Supermarket</h3><p class="muted small">Vitrine frigorifice: dezghețare ascunsă, temperatură falsă, setpoint modificat.</p></div>
+      <div class="card"><h3>Farmacie</h3><p class="muted small">Frigidere de vaccinuri 0–8°C: compresor oprit de la distanță care raportează „răcesc”.</p></div>
+      <div class="card"><h3>Logistică frig</h3><p class="muted small">Camioane frigorifice: agregat oprit, ușă deschisă în afara programului, conexiuni suspecte.</p></div>
+      <div class="card"><h3>Fermă</h3><p class="muted small">Incubatoare: încălzire forțată, tavă de întoarcere blocată, ziua lotului falsificată.</p></div>
+      <div class="card"><h3>Depozite</h3><p class="muted small">Camere frigorifice și depozite cu temperatură controlată, cu aceeași logică.</p></div>
+    </div>
+    <p class="muted small" style="margin-top:16px">Extensii posibile, neconstruite încă: HoReCa, laboratoare, sere, camere de server. Orice echipament ale cărui afirmații pot fi verificate cu un senzor independent.</p>
+  </div>
+</section>
+
+<!-- INOVATIE -->
+<section id="inovatie">
+  <div class="wrap">
+    <h2>Ce face diferit</h2>
+    <p class="lead">Barele arată o singură întrebare: <b>prinde soluția un aparat care raportează date false?</b> Este o comparație calitativă, nu un test de laborator.</p>
+    <div class="cmp">
+      <div class="row"><span class="who">Antivirus / securitate IT</span><div class="bar"><i style="width:22%;background:var(--orange)"></i></div><span class="muted small">Protejează calculatoarele. Pe un controler frigorific de obicei nu rulează și nu vede marfa.</span></div>
+      <div class="row"><span class="who">Monitorizare clasică</span><div class="bar"><i style="width:12%;background:var(--red)"></i></div><span class="muted small">Afișează ce spune controlerul. Dacă acesta minte, monitorizarea arată 4°C liniștit.</span></div>
+      <div class="row"><span class="who">Logger de temperatură</span><div class="bar"><i style="width:45%;background:var(--orange)"></i></div><span class="muted small">Are senzor propriu, dar descoperi problema după, la descărcarea datelor. Nu intervine.</span></div>
+      <div class="row us"><span class="who" style="color:var(--cyan)">TRUST NO DEVICE</span><div class="bar"><i style="width:88%;background:var(--cyan)"></i></div><span class="small">Confruntă în timp real afirmația cu dovada, acționează local, cere aprobarea omului și scrie raportul.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALIDARE -->
+<section id="validare" class="band">
+  <div class="wrap">
+    <h2>Ce am validat</h2>
+    <p class="lead">Motorul a fost rulat în simulatorul oficial al hackathonului FET WATCHDOG 2026, pe cele patru dispozitive.</p>
+    <div class="stats" style="margin-top:24px">
+      <div class="stat"><div class="v">40/40</div><div class="l">probe trecute: atac oprit înainte de pagubă, funcționare normală fără alarmă de atac, senzor pierdut semnalat. Plus 80 de rulări pe alte două semințe, fără greșeală.</div></div>
+      <div class="stat"><div class="v">30/30</div><div class="l">la testul de antrenament al simulatorului, pe fiecare din cele 4 dispozitive, pe 16 semințe diferite.</div></div>
+      <div class="stat"><div class="v">~20 s</div><div class="l">timp tipic de detecție de la începutul atacului (exemplu: vitrina care raportează 4°C în timp ce se dezgheață).</div></div>
+    </div>
+    <div class="note small">Rezultatele provin dintr-un mediu simulat, nu din teren. Pragurile au fost alese din probele simulatorului, nu din norme reale. Dacă un atacator controlează și senzorii noștri, sistemul nu mai are martor. Nu certificăm siguranța vaccinurilor sau a alimentelor.</div>
+  </div>
+</section>
+
+<!-- PACHETE -->
+<section id="pachete">
+  <div class="wrap">
+    <h2>Pachete</h2>
+    <p class="lead">Prețurile de mai jos sunt <b>ipoteze comerciale</b> pentru discuție, nu o ofertă. Le vom calibra în pilot.</p>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card price">
+        <h3>Starter</h3>
+        <span class="muted small">Un magazin, o farmacie, o fermă</span>
+        <div class="amt">99 lei</div>
+        <span class="muted small">/ echipament / lună</span>
+        <span class="hyp">ipoteză comercială</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>1 locație, până la 5 echipamente</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Gateway închiriat și kit de senzori</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Alerte pe telefon, raport de incident</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Suport în zilele lucrătoare</li>
+        </ul>
+        <a class="btn btn-ghost" href="#oferta" data-pachet="Starter">Solicită o ofertă</a>
+      </div>
+      <div class="card price hl">
+        <h3>Business</h3>
+        <span class="muted small">Rețele de magazine, flote, lanțuri de farmacii</span>
+        <div class="amt">79 lei</div>
+        <span class="muted small">/ echipament / lună, de la 6 echipamente</span>
+        <span class="hyp">ipoteză comercială</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Mai multe locații, panou comun</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Instalare inclusă, configurație per echipament</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Roluri: operator, manager, aprobare revenire</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Export rapoarte pentru audit și asigurător</li>
+        </ul>
+        <a class="btn btn-primary" href="#oferta" data-pachet="Business">Solicită o ofertă</a>
+      </div>
+      <div class="card price">
+        <h3>Enterprise</h3>
+        <span class="muted small">Retaileri mari, distribuitori, integratori</span>
+        <div class="amt">La cerere</div>
+        <span class="muted small">licență anuală per locație sau per flotă</span>
+        <span class="hyp">ipoteză comercială</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Backend instalat la client, dacă e nevoie</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Configurații noi de echipamente</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Integrare cu sistemele existente</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Suport extins și persoană de contact dedicată</li>
+        </ul>
+        <a class="btn btn-ghost" href="#oferta" data-pachet="Enterprise">Solicită o ofertă</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta" class="band">
+  <div class="wrap" style="max-width:760px">
+    <h2>Solicită o ofertă</h2>
+    <p class="muted">Formular demonstrativ: cererea rămâne doar în această pagină și nu este trimisă nicăieri.</p>
+    <form id="f" novalidate>
+      <div class="fg2">
+        <div><label for="nume">Nume</label><input id="nume" name="nume" autocomplete="name" required><div class="err" id="e-nume"></div></div>
+        <div><label for="firma">Firmă</label><input id="firma" name="firma" autocomplete="organization" required><div class="err" id="e-firma"></div></div>
+      </div>
+      <div class="fg2">
+        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err" id="e-email"></div></div>
+        <div><label for="industrie">Domeniu</label>
+          <select id="industrie" name="industrie"><option>Supermarket / retail alimentar</option><option>Farmacie</option><option>Logistică frig</option><option>Fermă</option><option>Depozit</option><option>Altul</option></select></div>
+      </div>
+      <div class="fg2">
+        <div><label for="pachet">Pachet de interes</label>
+          <select id="pachet" name="pachet"><option>Starter</option><option selected>Business</option><option>Enterprise</option><option>Nu știu încă</option></select></div>
+        <div><label for="nr">Număr aproximativ de echipamente</label><input id="nr" name="nr" type="number" min="1" inputmode="numeric" value="10"><div class="err" id="e-nr"></div></div>
+      </div>
+      <div><label for="msg">Ce echipamente vreți să protejați? (opțional)</label><textarea id="msg" name="msg" rows="3"></textarea></div>
+      <div><button class="btn btn-primary" type="submit">Trimite cererea</button></div>
+    </form>
+    <div class="ok" id="ok" role="status" aria-live="polite">
+      <b style="color:var(--green)">Cerere salvată în demonstrație.</b>
+      <p id="ok-text" style="margin:.5em 0 0"></p>
+      <p class="muted small" style="margin:.5em 0 0">Aceasta este o pagină de prototip: datele NU au fost trimise nicăieri și se pierd la reîncărcarea paginii.</p>
+      <button class="btn btn-ghost btn-sm" type="button" id="again" style="margin-top:12px">Completează din nou</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px"><b style="color:var(--text)">TRUST NO DEVICE</b> · prototip realizat la hackathonul FET WATCHDOG 2026 de echipa SmartConnect.</p>
+    <p style="margin:0">Datele din demonstrație sunt generate local, intervențiile sunt simulate, prețurile sunt ipoteze. <a href="app.html#dashboard">Deschide demonstrația</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var f=document.getElementById('f'), ok=document.getElementById('ok'), okText=document.getElementById('ok-text');
+  var pachet=document.getElementById('pachet');
+  document.querySelectorAll('[data-pachet]').forEach(function(a){
+    a.addEventListener('click',function(){ pachet.value=a.getAttribute('data-pachet'); });
+  });
+  function setErr(id,msg){ document.getElementById('e-'+id).textContent=msg||''; }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nume=f.nume.value.trim(), firma=f.firma.value.trim(), email=f.email.value.trim(), nr=f.nr.value;
+    var bun=true;
+    setErr('nume', nume?'':'Scrieți numele.'); if(!nume) bun=false;
+    setErr('firma', firma?'':'Scrieți numele firmei.'); if(!firma) bun=false;
+    var emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    setErr('email', emailOk?'':'Adresa de email nu pare validă.'); if(!emailOk) bun=false;
+    var nrOk=nr===''||Number(nr)>=1;
+    setErr('nr', nrOk?'':'Minimum 1 echipament.'); if(!nrOk) bun=false;
+    if(!bun) return;
+    okText.textContent='Am notat: '+nume+' ('+firma+'), pachetul '+f.pachet.value+', domeniul '+f.industrie.value+(nr?', aproximativ '+nr+' echipamente':'')+'.';
+    f.style.display='none'; ok.classList.add('show'); ok.focus && ok.setAttribute('tabindex','-1'); ok.focus();
+  });
+  document.getElementById('again').addEventListener('click',function(){
+    f.reset(); ok.classList.remove('show'); f.style.display='';
+  });
+})();
+</script>
+</body>
+</html>
